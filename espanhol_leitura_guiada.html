@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leitura Guiada — Español · La Escuela (Patio Latino, 6º ano)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0e3b2a;--card:#124f39;--card2:#166b4d;--borda:rgba(126,224,168,.28);
+--verde:#31b06b;--verde-cl:#7ee0a8;--sol:#ffd23f;--naranja:#ff9e45;--coral:#ff7a6b;--roxo:#b7a8ff;
+--texto:#eafff4;--texto2:#b8e6cf;--sombra:0 8px 28px rgba(0,0,0,.4);--raio:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);font-family:'Nunito',sans-serif;color:var(--texto);min-height:100vh;padding-bottom:50px;
+background-image:radial-gradient(circle at 12% 6%,rgba(255,210,63,.10) 0,transparent 40%),radial-gradient(circle at 90% 92%,rgba(49,176,107,.18) 0,transparent 42%);}
+.header{background:linear-gradient(135deg,#0e3b2a 0%,#166b4d 55%,#0e3b2a 100%);color:#fff;padding:32px 20px 26px;text-align:center;position:relative;overflow:hidden;border-bottom:5px solid var(--verde-cl)}
+.header::after{content:'🌞 🏫 📚 ✏️ 🎒 🌎 📓 ✂️ 📐';position:absolute;bottom:6px;left:0;right:0;font-size:18px;opacity:.18;letter-spacing:6px;white-space:nowrap}
+.badge{display:inline-block;background:rgba(126,224,168,.16);border:1px solid rgba(126,224,168,.5);color:var(--verde-cl);font-size:11px;font-weight:800;letter-spacing:2px;padding:4px 14px;border-radius:20px;margin-bottom:10px;text-transform:uppercase}
+.header h1{font-family:'Baloo 2',sans-serif;font-size:clamp(28px,8vw,48px);color:var(--verde-cl);text-shadow:2px 3px 0 rgba(255,210,63,.35);margin-bottom:4px;font-weight:800}
+.header p{font-size:14px;opacity:.92;font-weight:700}
+.progress-wrap{position:sticky;top:0;z-index:50;background:rgba(14,59,42,.96);backdrop-filter:blur(8px);border-bottom:2px solid var(--borda);padding:11px 16px}
+.progress-inner{max-width:780px;margin:0 auto}
+.progress-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--texto2);margin-bottom:7px}
+.progress-top strong{color:var(--verde-cl)}
+.progress-bar{height:8px;background:var(--card);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--verde),var(--verde-cl));border-radius:99px;transition:width .5s}
+main{max-width:780px;margin:0 auto;padding:20px 16px}
+.intro-box{background:var(--card);border:1px dashed var(--verde-cl);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;color:var(--texto2);margin-bottom:18px}
+.intro-box b{color:var(--verde-cl)}
+.audio-hint{font-size:12.5px;color:var(--texto2);background:var(--card);border:1px dashed var(--sol);border-radius:10px;padding:8px 12px;margin-bottom:16px;font-weight:700}
+.block{background:var(--card);border:1.5px solid var(--borda);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:var(--sombra);position:relative}
+.block.locked{opacity:.5;filter:grayscale(.4);pointer-events:none}
+.block.locked::after{content:'🔒 Termine o bloco anterior para abrir';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(14,59,42,.6);border-radius:16px;color:var(--sol);font-weight:800;font-size:14px;backdrop-filter:blur(2px)}
+.block.done{border-color:var(--verde-cl)}
+.b-head{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.b-num{flex-shrink:0;width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--verde),var(--verde-cl));color:#0e3b2a;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px}
+.b-title{font-family:'Baloo 2',sans-serif;font-size:19px;font-weight:700;color:var(--texto)}
+.b-sub{font-size:12.5px;color:var(--texto2)}
+.story{background:#0b2f22;border:1px solid var(--borda);border-radius:12px;padding:6px 6px 10px;margin:12px 0}
+.sent{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:9px;transition:background .15s;cursor:pointer}
+.sent:hover{background:rgba(126,224,168,.10)}
+.sent .ab{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--sol);color:#5a4500;border:none;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.sent .ab:hover{background:#fff;transform:scale(1.1)}
+.sent .tx{flex:1}
+.sent .en{font-size:15px;font-weight:700;color:var(--texto);line-height:1.45}
+.sent .pt{font-size:12.5px;color:var(--texto2);margin-top:2px;display:none}
+.sent.show-pt .pt{display:block}
+.toggle-pt{background:var(--card2);border:1.5px solid var(--borda);color:var(--verde-cl);font-size:12px;font-weight:800;padding:6px 12px;border-radius:20px;cursor:pointer;margin:4px 0 2px;font-family:'Nunito'}
+.toggle-pt:hover{background:var(--verde-cl);color:#0e3b2a}
+.q{margin:14px 0 4px}
+.q-label{font-weight:800;color:var(--texto);font-size:14px;margin-bottom:7px;display:flex;gap:8px}
+.q-label span{color:var(--verde-cl)}
+.opt{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1.5px solid var(--borda);border-radius:10px;cursor:pointer;margin-bottom:7px;font-size:14px;background:#0b2f22;transition:all .15s}
+.opt:hover{border-color:var(--verde-cl)}
+.opt.sel{border-color:var(--verde-cl);background:rgba(126,224,168,.12);font-weight:800}
+.opt.correta{border-color:var(--verde-cl);background:rgba(49,176,107,.22)}
+.opt.errada{border-color:var(--coral);background:rgba(255,122,107,.16)}
+.opt .l{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--card2);color:var(--texto2);font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}
+.opt.sel .l{background:var(--verde-cl);color:#0e3b2a}
+.fb{display:none;margin-top:8px;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5}
+.fb.show{display:block}
+.fb.ok{background:rgba(49,176,107,.18);border:1px solid var(--verde-cl);color:#c9ffe4}
+.fb.no{background:rgba(255,122,107,.14);border:1px solid var(--coral);color:#ffd6cf}
+.check-btn{background:var(--verde);color:#fff;border:none;border-radius:10px;padding:11px 22px;font-weight:900;font-size:14px;cursor:pointer;margin-top:10px;font-family:'Nunito';transition:all .2s}
+.check-btn:disabled{opacity:.4;cursor:not-allowed}
+.next-btn{background:linear-gradient(135deg,var(--verde-cl),var(--verde));color:#0e3b2a;border:none;border-radius:10px;padding:11px 22px;font-weight:900;cursor:pointer;margin-top:12px;font-family:'Nunito';display:none}
+.next-btn.show{display:inline-block}
+.pegadinha{background:rgba(255,122,107,.12);border:1.5px solid var(--coral);border-radius:12px;padding:14px 16px;margin:14px 0;font-size:13.5px;line-height:1.55;color:#ffd6cf}
+.pegadinha .tit{font-weight:900;color:#ffb3a8;margin-bottom:5px;font-size:14px}
+.summary{background:linear-gradient(135deg,var(--verde),var(--verde-cl));color:#0e3b2a;border-radius:16px;padding:24px;text-align:center;display:none;box-shadow:var(--sombra)}
+.summary.show{display:block}
+.summary h3{font-family:'Baloo 2',sans-serif;font-size:24px;margin-bottom:8px}
+.summary p{font-size:14px;font-weight:700;line-height:1.5}
+.footer{text-align:center;font-size:12px;color:var(--texto2);padding:20px}
+.save-panel{background:var(--card);border:1px solid var(--borda);border-radius:12px;padding:9px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--texto2);margin-bottom:16px}
+.save-panel .info{flex:1;min-width:140px}
+.btn-sp{background:var(--card2);border:1.5px solid var(--verde);color:var(--verde-cl);padding:5px 11px;border-radius:8px;font-size:11.5px;cursor:pointer;font-family:'Nunito';font-weight:800}
+.btn-sp:hover{background:var(--verde);color:#fff}
+.btn-sp.danger{border-color:var(--coral);color:#ff9c8f}
+</style>
+</head>
+<body>
+<div class="header">
+  <span class="badge">Leitura Guiada · Prova 03/08/2026</span>
+  <h1>Vamos a leer ☀️</h1>
+  <p>Leitura Guiada · Español · Cap. 5 La Escuela · 6º ano · com áudio 🔊</p>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-top"><span id="progTxt">Bloco 0 de 6</span><span><strong id="progPct">0%</strong></span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+</div>
+
+<main>
+  <div class="intro-box">
+    ☀️ Aqui você <b>lê em espanhol com ajuda</b>! Clique no botão <b>🔊</b> de cada frase para ouvir, use o botão <b>"Mostrar tradução"</b> quando precisar, e responda a perguntinha de cada bloco. Cada bloco abre o próximo. Os textos foram <b>adaptados</b> do capítulo do livro para você treinar. ¡Vamos a leer! 📖
+  </div>
+  <div class="audio-hint">🔊 Clique em qualquer frase (ou no botão amarelo) para ouvir em espanhol.</div>
+
+  <div class="save-panel">
+    <span class="info" id="saveInfo">💾 Seu progresso é salvo automaticamente.</span>
+    <button class="btn-sp danger" onclick="zerar()">🗑️ Zerar</button>
+  </div>
+
+  <div id="blocks"></div>
+
+  <div class="summary" id="summary">
+    <h3>🎉 ¡Muy bien! Você terminou a leitura!</h3>
+    <p>Você leu, ouviu e entendeu todo o capítulo <b>La Escuela</b>. Agora você está pronta para a questão de leitura da prova! Faça o <b>Quiz</b> e o <b>Simulado</b> para treinar mais. ☀️</p>
+  </div>
+
+  <div class="footer">Patio Latino · Leitura Guiada · Cap. 5 La Escuela · 6º ano · Kit de estudos</div>
+</main>
+
+<script>
+function speak(txt){
+  if(!('speechSynthesis' in window)){alert('Seu navegador não tem áudio. Use o Chrome.');return;}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);u.lang='es-ES';u.rate=0.82;
+  const vs=window.speechSynthesis.getVoices();const es=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('es'));if(es)u.voice=es;
+  window.speechSynthesis.speak(u);
+}
+if('speechSynthesis' in window){window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();}
+
+/* ====== CONTEÚDO DOS BLOCOS ====== */
+const BLOCOS=[
+{
+  titulo:"Mi rutina en la escuela",
+  sub:"📚 As matérias e os dias da semana",
+  frases:[
+    ["Me llamo Ana y estudio en la escuela.","Meu nome é Ana e estudo na escola."],
+    ["Mi asignatura favorita es la Lengua Española.","Minha matéria favorita é o Espanhol."],
+    ["Los lunes tengo clases de Matemáticas y Arte.","Nas segundas tenho aulas de Matemática e Arte."],
+    ["El miércoles me toca Educación Física.","Na quarta tenho Educação Física."],
+    ["El fin de semana no voy a la escuela.","No fim de semana não vou à escola."]
+  ],
+  questao:{
+    q:"¿Qué asignatura le gusta más a Ana? (Qual matéria a Ana mais gosta?)",
+    opts:["Matemáticas","Lengua Española","Educación Física"],
+    correta:1,
+    exp:"O texto diz: \"Mi asignatura favorita es la Lengua Española.\" (favorita = favorita/preferida)"
+  }
+},
+{
+  titulo:"Los útiles en mi mochila",
+  sub:"✏️ O material escolar",
+  frases:[
+    ["En mi mochila hay muchos útiles escolares.","Na minha mochila há muitos materiais escolares."],
+    ["Tengo un lápiz, un bolígrafo y una goma.","Tenho um lápis, uma caneta e uma borracha."],
+    ["Uso las tijeras para cortar papel.","Uso a tesoura para cortar papel."],
+    ["Guardo todo dentro de mi estuche.","Guardo tudo dentro do meu estojo."],
+    ["La goma sirve para borrar los errores.","A borracha serve para apagar os erros."]
+  ],
+  questao:{
+    q:"¿Para qué sirve la goma? (Para que serve a 'goma'?)",
+    opts:["Para cortar papel","Para borrar los errores","Para pegar hojas"],
+    correta:1,
+    exp:"\"La goma sirve para borrar los errores.\" Lembre: la goma = a borracha de apagar (falso amigo!)."
+  }
+},
+{
+  titulo:"¿Qué hora es?",
+  sub:"🕒 As horas na escola",
+  frases:[
+    ["Por la mañana, las clases empiezan a las siete.","De manhã, as aulas começam às sete."],
+    ["El recreo es a las diez menos cuarto.","O recreio é às quinze para as dez (9h45)."],
+    ["A las doce es la hora del almuerzo.","Ao meio-dia é a hora do almoço."],
+    ["¿Qué hora es? Son las tres y media.","Que horas são? São três e meia."],
+    ["Las clases terminan a la una de la tarde.","As aulas terminam à uma da tarde."]
+  ],
+  questao:{
+    q:"¿A qué hora es el recreo? (A que horas é o recreio?)",
+    opts:["A las diez menos cuarto","A las tres y media","A la una"],
+    correta:0,
+    exp:"\"El recreo es a las diez menos cuarto\" = 9h45 ('menos cuarto' = faltam 15 minutos)."
+  }
+},
+{
+  titulo:"Escuelas diferentes por el mundo hispánico",
+  sub:"🌎 Texto cultural (adaptado da p. 79)",
+  frases:[
+    ["En el mundo hispánico hay escuelas muy diferentes.","No mundo hispânico há escolas muito diferentes."],
+    ["La escuela flotante navega por el agua.","A escola flutuante navega pela água."],
+    ["Está en el Río Paraná, en Argentina.","Fica no Rio Paraná, na Argentina."],
+    ["La escuela sustentable se construye con residuos.","A escola sustentável é construída com resíduos."],
+    ["Estas escuelas cuidan la naturaleza.","Essas escolas cuidam da natureza."]
+  ],
+  questao:{
+    q:"¿Cómo es la escuela flotante? (Como é a escola flutuante?)",
+    opts:["Navega por el agua","Vuela por el aire","Está bajo la tierra"],
+    correta:0,
+    exp:"\"La escuela flotante navega por el agua.\" (flotante = flutuante; navega = navega)."
+  }
+},
+{
+  titulo:"Dar y ir en la escuela",
+  sub:"🎯 A gramática do capítulo em uso",
+  frases:[
+    ["Yo voy a la escuela todos los días.","Eu vou à escola todos os dias."],
+    ["Mi profesora da clases de Historia.","Minha professora dá aulas de História."],
+    ["Nosotros vamos al patio en el recreo.","Nós vamos ao pátio no recreio."],
+    ["Mis amigos van a la clase de Arte.","Meus amigos vão à aula de Arte."],
+    ["Al final del año, damos nuestros útiles a otros niños.","No fim do ano, damos nosso material a outras crianças."]
+  ],
+  questao:{
+    q:"Complete: <i>Mis amigos ____ a la clase de Arte.</i> (verbo ir)",
+    opts:["va","van","voy"],
+    correta:1,
+    exp:"\"Mis amigos van\" — o verbo ir para 'ellos' (eles) é 'van'."
+  }
+},
+{
+  titulo:"¿Dónde está?",
+  sub:"📍 Os advérbios de lugar",
+  frases:[
+    ["Los libros están encima de la mesa.","Os livros estão em cima da mesa."],
+    ["El estuche está dentro de la mochila.","O estojo está dentro da mochila."],
+    ["La papelera está al lado de la puerta.","A lixeira está ao lado da porta."],
+    ["El profesor está delante de la pizarra.","O professor está na frente do quadro."],
+    ["Mi silla está detrás de la tuya.","Minha cadeira está atrás da sua."]
+  ],
+  questao:{
+    q:"¿Dónde está el estuche? (Onde está o estojo?)",
+    opts:["Encima de la mesa","Dentro de la mochila","Detrás de la puerta"],
+    correta:1,
+    exp:"\"El estuche está dentro de la mochila.\" (dentro de = dentro de)."
+  }
+}
+];
+
+let estado={bloco:0,respondido:{}};
+const SK="espanhol_6ano_leitura_v1";
+function salvar(){try{localStorage.setItem(SK,JSON.stringify(estado));const d=new Date();document.getElementById("saveInfo").textContent="💾 Salvo às "+d.toLocaleTimeString('pt-BR').slice(0,5);}catch(e){}}
+function carregar(){try{const s=JSON.parse(localStorage.getItem(SK)||"null");if(s){estado=s;}}catch(e){}}
+function zerar(){if(confirm("Zerar a leitura? (para outra criança usar)")){localStorage.removeItem(SK);estado={bloco:0,respondido:{}};render();window.scrollTo(0,0);}}
+
+function render(){
+  const cont=document.getElementById("blocks");cont.innerHTML="";
+  const L=["A","B","C","D"];
+  BLOCOS.forEach((b,bi)=>{
+    const aberto=bi<=estado.bloco;
+    const feito=estado.respondido[bi]!==undefined;
+    const div=document.createElement("div");
+    div.className="block"+(aberto?"":" locked")+(feito?" done":"");
+    div.id="block-"+bi;
+    const frasesHTML=b.frases.map((f,fi)=>`
+      <div class="sent" id="s-${bi}-${fi}" onclick="speak(this.dataset.en)" data-en="${f[0].replace(/"/g,'&quot;')}">
+        <button class="ab" onclick="event.stopPropagation();speak(this.parentNode.dataset.en)">🔊</button>
+        <div class="tx"><div class="en">${f[0]}</div><div class="pt">🇧🇷 ${f[1]}</div></div>
+      </div>`).join("");
+    const opc=b.questao.opts.map((o,oi)=>`<div class="opt" id="o-${bi}-${oi}" onclick="selecionar(${bi},${oi})"><span class="l">${L[oi]}</span><span>${o}</span></div>`).join("");
+    div.innerHTML=`
+      <div class="b-head"><div class="b-num">${bi+1}</div><div><div class="b-title">${b.titulo}</div><div class="b-sub">${b.sub}</div></div></div>
+      <button class="toggle-pt" onclick="togglePt(${bi})">👁️ Mostrar / esconder tradução</button>
+      <div class="story" id="story-${bi}">${frasesHTML}</div>
+      <div class="q">
+        <div class="q-label"><span>❓</span> ${b.questao.q}</div>
+        ${opc}
+        <div class="fb" id="fb-${bi}"></div>
+        <button class="check-btn" id="check-${bi}" onclick="conferir(${bi})" disabled>Conferir resposta</button>
+        <button class="next-btn" id="next-${bi}" onclick="proximo(${bi})">Próximo bloco ⬇️</button>
+      </div>`;
+    cont.appendChild(div);
+  });
+  Object.keys(estado.respondido).forEach(bi=>{aplicarResp(parseInt(bi));});
+  atualizarProgresso();
+}
+let selecao={};
+function selecionar(bi,oi){
+  if(estado.respondido[bi]!==undefined)return;
+  selecao[bi]=oi;
+  const div=document.getElementById("block-"+bi);
+  div.querySelectorAll(".opt").forEach((o,i)=>o.classList.toggle("sel",i===oi));
+  document.getElementById("check-"+bi).disabled=false;
+}
+function togglePt(bi){document.getElementById("story-"+bi).querySelectorAll(".sent").forEach(s=>s.classList.toggle("show-pt"));}
+function conferir(bi){
+  if(selecao[bi]===undefined)return;
+  estado.respondido[bi]=selecao[bi];salvar();aplicarResp(bi);
+}
+function aplicarResp(bi){
+  const b=BLOCOS[bi];const resp=estado.respondido[bi];const L=["A","B","C","D"];
+  const div=document.getElementById("block-"+bi);if(!div)return;
+  div.querySelectorAll(".opt").forEach((o,i)=>{o.classList.remove("sel");o.style.pointerEvents="none";
+    if(i===b.questao.correta)o.classList.add("correta");
+    if(i===resp&&i!==b.questao.correta)o.classList.add("errada");});
+  const fb=document.getElementById("fb-"+bi);const ok=resp===b.questao.correta;
+  fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=(ok?"✅ <b>¡Correcto!</b> ":"❌ <b>¡Casi!</b> Correta: "+L[b.questao.correta]+") "+b.questao.opts[b.questao.correta]+". ")+"<br>"+b.questao.exp;
+  document.getElementById("check-"+bi).style.display="none";
+  if(bi<BLOCOS.length-1)document.getElementById("next-"+bi).classList.add("show");
+  else{document.getElementById("summary").classList.add("show");}
+  div.classList.add("done");
+}
+function proximo(bi){
+  if(estado.bloco<bi+1)estado.bloco=bi+1;salvar();render();
+  setTimeout(()=>{const el=document.getElementById("block-"+(bi+1));if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},150);
+}
+function atualizarProgresso(){
+  const total=BLOCOS.length;const feitos=Object.keys(estado.respondido).length;
+  const pct=Math.round(feitos/total*100);
+  document.getElementById("progTxt").textContent="Bloco "+Math.min(feitos,total)+" de "+total;
+  document.getElementById("progPct").textContent=pct+"%";
+  document.getElementById("progFill").style.width=pct+"%";
+}
+carregar();render();
+</script>
+</body>
+</html>

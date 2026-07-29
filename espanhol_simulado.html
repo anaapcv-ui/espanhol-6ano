@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado — Español Cap. 5 · La Escuela (6º ano)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0c1424;--card:#12203a;--card2:#16284a;--borda:rgba(96,165,250,.22);
+--texto:#eaf1ff;--texto2:#a9bbdd;--azul:#1e3a8a;--azul2:#2563eb;--azul-cl:#60a5fa;
+--vermelho:#ef4444;--vermelho2:#dc2626;--vermelho-bg:rgba(239,68,68,.13);--vermelho-bd:rgba(239,68,68,.5);
+--verde:#22c55e;--verde-bg:rgba(34,197,94,.14);--verde-bd:rgba(34,197,94,.55);
+--amarelo:#fbbf24;--roxo:#a78bfa;--cinza:#64748b;
+--sombra:0 6px 24px rgba(0,0,0,.45);--raio:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:'Nunito',sans-serif;color:var(--texto);min-height:100vh;
+background-image:radial-gradient(ellipse at 15% 5%,rgba(30,58,138,.5) 0,transparent 42%),radial-gradient(ellipse at 88% 95%,rgba(120,20,30,.35) 0,transparent 42%);}
+.header{background:linear-gradient(135deg,#0a1228 0%,#13245a 60%,#0a1228 100%);color:var(--texto);padding:28px 20px 22px;text-align:center;position:relative;overflow:hidden;border-bottom:4px solid var(--vermelho)}
+.header::before{content:'SIMULADO ESPAÑOL · LA ESCUELA';position:absolute;top:6px;left:0;right:0;font-size:11px;opacity:.1;letter-spacing:6px;white-space:nowrap}
+.badge{display:inline-block;background:rgba(239,68,68,.22);border:1px solid rgba(239,68,68,.5);color:#fca5a5;font-size:11px;font-weight:800;letter-spacing:2px;padding:4px 14px;border-radius:6px;margin-bottom:10px;text-transform:uppercase}
+.header h1{font-family:'Baloo 2',cursive;font-weight:800;font-size:clamp(24px,6.5vw,40px);text-shadow:2px 2px 0 rgba(239,68,68,.4);margin-bottom:5px}
+.header p{font-size:13px;color:var(--texto2);font-weight:700}
+.resultado-barra{display:none;background:linear-gradient(135deg,#0a1228,#13245a);border-bottom:2px solid var(--vermelho);padding:10px 18px;position:sticky;top:0;z-index:150;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.resultado-barra.visivel{display:block}
+.rb-inner{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;max-width:720px;margin:0 auto}
+.rb-nota{font-family:'Baloo 2',cursive;font-size:19px;color:#fff}
+.rb-codigo{background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.5);padding:4px 14px;border-radius:6px;font-weight:900;font-size:17px;letter-spacing:2px;color:#fca5a5}
+.rb-status{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:800}
+.rb-status.bloqueado{background:rgba(239,68,68,.15);color:#fca5a5}
+.rb-status.liberado{background:rgba(34,197,94,.16);color:#86efac}
+.progress-container{background:var(--card2);border-bottom:1px solid var(--borda);padding:11px 18px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+.progress-info{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--texto2);margin-bottom:7px}
+.progress-bar{height:8px;background:rgba(255,255,255,.07);border-radius:5px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--vermelho),#ff7b7b);border-radius:5px;transition:width .4s;width:0}
+.save-panel{background:rgba(22,40,74,.7);border-bottom:1px solid var(--borda);padding:8px 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--texto2)}
+.save-panel .info{flex:1;min-width:140px}
+.btn-sp{background:rgba(96,165,250,.12);border:1px solid var(--azul-cl);color:var(--azul-cl);padding:5px 11px;border-radius:8px;font-size:11.5px;cursor:pointer;font-family:'Nunito';font-weight:800;transition:all .2s}
+.btn-sp:hover{background:var(--azul-cl);color:#08152e}
+.btn-sp.danger{border-color:var(--vermelho);color:var(--vermelho)}
+.btn-sp.danger:hover{background:var(--vermelho);color:#fff}
+.content{max-width:720px;margin:0 auto;padding:18px 16px 130px}
+.intro-box{background:var(--card);border:1px dashed var(--vermelho-bd);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;color:var(--texto2);margin-bottom:16px}
+.intro-box b{color:#fca5a5}
+.q-card{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:18px;margin-bottom:12px;box-shadow:var(--sombra);position:relative;overflow:hidden}
+.q-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--vermelho),var(--azul2))}
+.q-card.faltando{border-color:var(--vermelho);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.3);font-size:12px;font-weight:900;color:#fca5a5;margin-bottom:8px}
+.q-card.respondida .q-num{background:var(--vermelho);color:#fff}
+.tipo-badge{display:inline-block;border-radius:5px;padding:2px 10px;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-left:8px;vertical-align:middle}
+.tipo-mc{background:rgba(96,165,250,.2);color:var(--azul-cl)}
+.tipo-fb{background:rgba(251,191,36,.16);color:var(--amarelo)}
+.tipo-ro{background:rgba(167,139,250,.2);color:var(--roxo)}
+.q-texto{font-size:14.5px;font-weight:700;line-height:1.55;color:var(--texto);margin-bottom:13px}
+.q-texto .es{color:#c7b3ff;font-style:italic}
+.opcoes{display:flex;flex-direction:column;gap:8px}
+.opcao{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1.5px solid rgba(255,255,255,.08);border-radius:9px;cursor:pointer;transition:all .18s;font-size:14px;line-height:1.4;color:var(--texto2);background:rgba(255,255,255,.02)}
+.opcao:hover{border-color:var(--azul-cl);background:rgba(96,165,250,.07);color:var(--texto)}
+.opcao.selecionada{border-color:var(--azul-cl);background:rgba(96,165,250,.14);color:var(--texto);font-weight:700}
+.opcao-letra{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:25px;border-radius:50%;font-size:12px;font-weight:900;background:rgba(255,255,255,.08);color:var(--texto2);flex-shrink:0}
+.opcao.selecionada .opcao-letra{background:var(--azul-cl);color:#08152e}
+.opcao.resposta-certa{border-color:var(--verde-bd);background:var(--verde-bg)}
+.opcao.correta{border-color:var(--verde);background:var(--verde-bg);color:#bbf7d0;font-weight:800}
+.opcao.correta .opcao-letra{background:var(--verde);color:#062b16}
+.opcao.errada{border-color:var(--vermelho);background:var(--vermelho-bg);color:#fecaca}
+.opcao.errada .opcao-letra{background:var(--vermelho);color:#fff}
+.q-card.bloqueada .opcao{pointer-events:none}
+.fill-input{width:100%;padding:12px 14px;background:rgba(255,255,255,.06);border:1.5px solid rgba(251,191,36,.35);border-radius:10px;color:var(--texto);font-family:'Nunito';font-size:15px;font-weight:700;outline:none;transition:border-color .2s}
+.fill-input:focus{border-color:var(--amarelo)}
+.fill-input:disabled{opacity:.8}
+.reorder-area{margin-top:6px}
+.ro-label{font-size:12px;color:var(--texto2);font-weight:700;margin-bottom:5px}
+.words-bank{display:flex;flex-wrap:wrap;gap:8px;min-height:42px;padding:10px;background:rgba(255,255,255,.03);border:1.5px dashed rgba(167,139,250,.3);border-radius:10px;margin-bottom:10px}
+.answer-slots{display:flex;flex-wrap:wrap;gap:8px;min-height:42px;padding:10px;background:rgba(34,197,94,.04);border:1.5px solid rgba(167,139,250,.25);border-radius:10px}
+.word-chip{background:rgba(167,139,250,.18);border:1px solid rgba(167,139,250,.5);color:#c4b5fd;padding:6px 13px;border-radius:18px;font-size:14px;font-weight:800;cursor:pointer;transition:all .18s;user-select:none}
+.word-chip:hover{background:rgba(167,139,250,.35);transform:scale(1.05)}
+.answer-slot{background:rgba(96,165,250,.18);border:1px solid var(--azul-cl);color:#bfdbfe;padding:6px 13px;border-radius:18px;font-size:14px;font-weight:800;cursor:pointer;user-select:none}
+.feedback{display:none;margin-top:12px;border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.5}
+.feedback.show{display:block}
+.feedback.acertou{background:var(--verde-bg);border:1px solid var(--verde-bd);color:#bbf7d0}
+.feedback.errou{background:var(--vermelho-bg);border:1px solid var(--vermelho-bd);color:#fecaca}
+.feedback .ft{font-weight:900;margin-bottom:3px}
+.feedback .erradas{margin-top:7px;font-size:12px;color:var(--texto2)}
+.barra-fixa{position:fixed;bottom:0;left:0;right:0;background:var(--card2);border-top:2px solid var(--vermelho);padding:12px 16px;z-index:120;box-shadow:0 -4px 18px rgba(0,0,0,.5)}
+.barra-inner{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.aviso{display:none;color:#fca5a5;font-size:12.5px;font-weight:800;flex:1}
+.aviso.show{display:block}
+.btn-enviar{flex:1;min-width:140px;background:var(--vermelho2);color:#fff;border:none;padding:13px;border-radius:12px;font-family:'Nunito';font-size:15px;font-weight:900;cursor:pointer;transition:all .2s}
+.btn-enviar.desabilitado{background:#4a5568;cursor:not-allowed}
+.btn-enviar.ativo:hover{background:var(--vermelho)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center;padding:20px}
+.overlay.visivel{display:flex}
+.res-modal{background:var(--card);border:1px solid var(--borda);border-radius:22px;padding:28px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.res-modal .emo{font-size:54px}
+.res-modal h2{font-family:'Baloo 2',cursive;font-weight:800;font-size:25px;color:var(--azul-cl);margin:6px 0}
+.res-modal .nota{font-size:40px;font-weight:900;color:var(--vermelho);margin:4px 0}
+.res-modal .msg{font-size:14px;color:var(--texto2);line-height:1.5;margin-bottom:14px}
+.res-modal .cod-label{font-size:12px;color:var(--texto2);font-weight:800}
+.res-modal .cod{font-size:25px;font-weight:900;letter-spacing:3px;color:#fca5a5;background:rgba(239,68,68,.12);border-radius:12px;padding:8px;margin:6px 0 14px}
+.res-modal button{background:var(--vermelho2);color:#fff;border:none;padding:12px 24px;border-radius:12px;font-family:'Nunito';font-weight:900;font-size:14px;cursor:pointer}
+.gab-section{display:none;margin-top:24px;background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:20px;box-shadow:var(--sombra)}
+.gab-section h2{font-size:20px;color:var(--azul-cl);margin-bottom:6px;text-align:center}
+.gab-section .sub{font-size:13px;color:var(--texto2);text-align:center;margin-bottom:14px}
+.codigo-area{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.codigo-area input{padding:11px 14px;background:rgba(255,255,255,.06);border:1.5px solid var(--vermelho-bd);border-radius:10px;font-family:'Nunito';font-weight:900;font-size:16px;letter-spacing:2px;text-align:center;width:200px;text-transform:uppercase;color:#fca5a5}
+.codigo-area button{background:var(--vermelho2);color:#fff;border:none;padding:11px 18px;border-radius:10px;font-weight:900;cursor:pointer;font-family:'Nunito'}
+.codigo-erro{display:none;color:#fca5a5;font-size:12.5px;font-weight:800;text-align:center;margin-bottom:8px}
+.codigo-erro.show{display:block}
+.gab-lista{display:none}
+.gab-item{border-bottom:1px solid rgba(255,255,255,.08);padding:12px 0}
+.gab-item:last-child{border-bottom:none}
+.gab-tipo{font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--texto2);margin-bottom:3px}
+.gab-q{font-size:13.5px;font-weight:800;color:var(--texto);margin-bottom:6px}
+.gab-correta{background:var(--verde-bg);border:1px solid var(--verde-bd);border-radius:8px;padding:7px 11px;font-size:13px;color:#bbf7d0;font-weight:800;margin-bottom:5px}
+.gab-exp{font-size:12.5px;color:var(--texto2);line-height:1.5;margin-bottom:5px}
+.gab-errada{background:rgba(255,255,255,.04);border-radius:8px;padding:6px 10px;font-size:12px;color:var(--texto2);margin-bottom:3px}
+.footer{text-align:center;font-size:12px;color:var(--texto2);padding:20px 20px 30px}
+</style>
+</head>
+<body>
+<div class="header">
+  <span class="badge">Simulado · Prova 03/08/2026</span>
+  <h1>Simulado La Escuela</h1>
+  <p>24 questões · Capítulo 5 · La Escuela · 6º ano</p>
+</div>
+
+<div class="resultado-barra" id="resBarra">
+  <div class="rb-inner">
+    <span class="rb-nota" id="rbNota">0/24</span>
+    <span class="rb-codigo" id="rbCodigo">SIM-00-XX</span>
+    <span class="rb-status bloqueado" id="rbStatus">Gabarito bloqueado</span>
+  </div>
+</div>
+
+<div class="progress-container">
+  <div class="progress-info"><span id="progTxt">0 de 24 respondidas</span><span id="progPct">0%</span></div>
+  <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+</div>
+<div class="save-panel">
+  <span class="info" id="saveInfo">💾 Suas respostas são salvas automaticamente.</span>
+  <button class="btn-sp" onclick="exportar()">📥 Exportar</button>
+  <button class="btn-sp" onclick="document.getElementById('impF').click()">📤 Importar</button>
+  <button class="btn-sp danger" onclick="zerar()">🗑️ Zerar</button>
+  <input type="file" id="impF" accept=".json" style="display:none" onchange="importar(event)">
+</div>
+
+<div class="content">
+  <div class="intro-box">🎯 Este simulado tem <b>3 tipos de questão</b>: escolha (azul), completar (amarelo) e ordenar a frase (roxo). Responda <b>todas as 24</b> e clique em <b>Enviar</b>. Você recebe um <b>código</b> para entregar à mãe e liberar o gabarito comentado. Não dá para voltar atrás depois de enviar. ¡Suerte!</div>
+  <div id="simArea"></div>
+  <div class="gab-section" id="gabSection">
+    <h2>🔑 Gabarito Comentado</h2>
+    <p class="sub">Digite o código que apareceu no resultado para liberar.</p>
+    <div class="codigo-area">
+      <input type="text" id="codigoInput" placeholder="SIM-__-__" maxlength="9">
+      <button onclick="liberarGabarito()">Liberar</button>
+    </div>
+    <p class="codigo-erro" id="codigoErro">Código incorreto. Confira com a sua mãe.</p>
+    <div class="gab-lista" id="gabLista"></div>
+  </div>
+</div>
+
+<div class="barra-fixa">
+  <div class="barra-inner">
+    <span class="aviso" id="aviso">⚠️ Responda todas as 24 questões antes de enviar!</span>
+    <button class="btn-enviar desabilitado" id="btnEnviar" onclick="tentarEnviar()">Enviar Simulado</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="res-modal">
+    <div class="emo" id="resEmo">🎉</div>
+    <h2 id="resTit">¡Muy bien!</h2>
+    <div class="nota" id="resNota">0/24</div>
+    <div class="msg" id="resMsg"></div>
+    <div class="cod-label">Seu código (entregue à mamãe):</div>
+    <div class="cod" id="resCod">SIM-00-XX</div>
+    <button onclick="fecharResultado()">Ver gabarito</button>
+  </div>
+</div>
+
+<div class="footer">Simulado Español · Cap. 5 La Escuela · Kit de estudos 6º ano</div>
+
+<script>
+const SIM=[
+{tipo:"mc",q:'Qual matéria "estudia la descripción y la ubicación de elementos del planeta"?',opts:["Historia","Geografía","Arte","Ciencias"],correta:1,exp:"Geografía = Geografia, estuda a localização de elementos do planeta.",erradas:{0:"Historia estuda os acontecimentos do passado.",2:"Arte estuda expressões artísticas.",3:"Ciencias estuda a natureza e os seres vivos."}},
+{tipo:"fb",q:'Complete (verbo <span class="es">ir</span>, yo): <span class="es">Yo ____ a la escuela en autobús.</span>',correta:"voy",alternativas:["voy"],exp:"ir no presente, yo = voy."},
+{tipo:"ro",q:'Ordene as palavras para formar a frase:',palavras:["a","clase","Nosotros","la","vamos"],correta:"Nosotros vamos a la clase",exp:"Nosotros vamos a la clase — verbo ir (vamos) para 'nós'."},
+{tipo:"mc",q:'Qual objeto "sirve para sacarles punta a los lápices"?',opts:["la goma","el sacapuntas","la regla","el pegamento"],correta:1,exp:"El sacapuntas = o apontador, deixa o lápis apontado.",erradas:{0:"la goma = a borracha.",2:"la regla = a régua.",3:"el pegamento = a cola."}},
+{tipo:"fb",q:'Complete com o útil escolar: <span class="es">Escribo mis tareas en el ____.</span> (caderno)',correta:"cuaderno",alternativas:["cuaderno","el cuaderno"],exp:"cuaderno = caderno."},
+{tipo:"mc",q:'Qual dia vem depois de <span class="es">jueves</span>?',opts:["miércoles","viernes","sábado","lunes"],correta:1,exp:"Depois de jueves (quinta) vem viernes (sexta).",erradas:{0:"miércoles (quarta) vem ANTES de jueves.",2:"sábado vem depois de viernes.",3:"lunes é segunda-feira."}},
+{tipo:"ro",q:'Ordene as palavras para formar a frase (verbo dar):',palavras:["da","La","clases","profesora","muchas"],correta:"La profesora da muchas clases",exp:"La profesora da muchas clases — verbo dar (da) para 'ela'."},
+{tipo:"fb",q:'Complete com a palavra que falta: <span class="es">Son las dos ____ media.</span> (2h30)',correta:"y",alternativas:["y"],exp:"Usamos 'y' para somar os minutos: las dos y media."},
+{tipo:"mc",q:'A expressão <span class="es">menos cuarto</span> (na hora) quer dizer:',opts:["passam 15 minutos","faltam 15 minutos","meia hora","em ponto"],correta:1,exp:"'menos cuarto' = faltam 15 minutos para a hora seguinte.",erradas:{0:"passam 15 = 'y cuarto'.",2:"meia hora = 'y media'.",3:"em ponto = 'en punto'."}},
+{tipo:"fb",q:'Complete com o advérbio de lugar: <span class="es">El lápiz está ____ de la mesa.</span> (em cima)',correta:"encima",alternativas:["encima","encima de"],exp:"encima de = em cima de."},
+{tipo:"mc",q:'A palavra espanhola <span class="es">la carpeta</span> significa:',opts:["o carpete/tapete","a pasta / o fichário","a carteira","a carta"],correta:1,exp:"Falso amigo! la carpeta = a pasta/fichário (guarda papéis).",erradas:{0:"carpete = la alfombra.",2:"carteira = la cartera.",3:"carta = la carta."}},
+{tipo:"ro",q:'Ordene as palavras para formar a frase (verbo ir):',palavras:["voy","Yo","cine","al"],correta:"Yo voy al cine",exp:"Yo voy al cine — verbo ir (voy) para 'eu'."},
+{tipo:"mc",q:'<span class="es">Lengua Española</span> corresponde a qual matéria?',opts:["Inglês","Espanhol","Português","Francês"],correta:1,exp:"Lengua Española = Língua Espanhola (Espanhol).",erradas:{0:"Inglês = Lengua Inglesa.",2:"Português = Lengua Portuguesa.",3:"Francês = Lengua Francesa."}},
+{tipo:"fb",q:'Complete no passado (verbo <span class="es">ir</span>, yo): <span class="es">Ayer yo ____ a la escuela.</span>',correta:"fui",alternativas:["fui"],exp:"ir no pretérito indefinido, yo = fui (ser e ir têm a mesma forma)."},
+{tipo:"mc",q:'O advérbio <span class="es">debajo de</span> significa:',opts:["em cima de","embaixo de","ao lado de","dentro de"],correta:1,exp:"debajo de = embaixo de.",erradas:{0:"em cima de = encima de.",2:"ao lado de = al lado de.",3:"dentro de = dentro de."}},
+{tipo:"ro",q:'Ordene as palavras para formar a frase (a hora):',palavras:["las","Son","tres","y","cuarto"],correta:"Son las tres y cuarto",exp:"Son las tres y cuarto = São 3h15 (usamos 'Son' porque é mais de uma hora)."},
+{tipo:"fb",q:'Complete com o útil escolar: <span class="es">Uso las ____ para cortar papel.</span> (tesoura)',correta:"tijeras",alternativas:["tijeras","las tijeras"],exp:"tijeras = tesoura (sempre no plural: las tijeras)."},
+{tipo:"mc",q:'<span class="es">Es la una</span> quer dizer:',opts:["É uma hora","São duas horas","É meia-noite","São onze horas"],correta:0,exp:"Es la una = É uma hora (só 1h, meio-dia e meia-noite usam 'Es').",erradas:{1:"São duas = Son las dos.",2:"meia-noite = Es medianoche.",3:"São onze = Son las once."}},
+{tipo:"fb",q:'Complete (verbo <span class="es">dar</span>, nosotros): <span class="es">Nosotros ____ nuestros útiles a un amigo.</span>',correta:"damos",alternativas:["damos"],exp:"dar no presente, nosotros = damos."},
+{tipo:"mc",q:'Qual palavra indica que a ação está no <b>passado</b>?',opts:["hoy","mañana","ayer","siempre"],correta:2,exp:"ayer = ontem, indica passado (pretérito indefinido).",erradas:{0:"hoy = hoje (presente).",1:"mañana = amanhã (futuro).",3:"siempre = sempre."}},
+{tipo:"ro",q:'Ordene as palavras para formar a frase:',palavras:["goma","La","está","aquí"],correta:"La goma está aquí",exp:"La goma está aquí = A borracha está aqui ('aquí' é advérbio de lugar)."},
+{tipo:"fb",q:'Complete (verbo <span class="es">ir</span>, ellos): <span class="es">Mis amigos ____ a la clase de Arte.</span>',correta:"van",alternativas:["van"],exp:"ir no presente, ellos = van."},
+{tipo:"mc",q:'A palavra espanhola <span class="es">la goma</span> significa:',opts:["a goma de mascar","a borracha (de apagar)","a cola","o chiclete"],correta:1,exp:"Falso amigo! la goma = a borracha de apagar.",erradas:{0:"não é goma de mascar.",2:"cola = el pegamento.",3:"chiclete = el chicle."}},
+{tipo:"fb",q:'Complete: <span class="es">El sábado y el domingo forman el fin de ____.</span>',correta:"semana",alternativas:["semana"],exp:"el fin de semana = o fim de semana (sábado e domingo)."}
+];
+
+const SK="espanhol_6ano_simulado_v1",CK="espanhol_6ano_sim_codigo_v1";
+let respostas={},reorderState={},enviado=false,codigoGerado="";
+
+function letrasRandom(){const L="ABCDEFGHJKLMNPQRSTUVWXYZ";return L[Math.floor(Math.random()*L.length)]+L[Math.floor(Math.random()*L.length)];}
+function gerarCodigo(ac){return "SIM-"+String(ac).padStart(2,"0")+"-"+letrasRandom();}
+
+function render(){
+  const area=document.getElementById("simArea");area.innerHTML="";
+  const L=["A","B","C","D"];
+  SIM.forEach((item,qi)=>{
+    const card=document.createElement("div");
+    card.className="q-card"+(respostas[qi]!==undefined?" respondida":"");card.id="q-"+qi;
+    const tb=item.tipo==="mc"?'<span class="tipo-badge tipo-mc">Escolha</span>':item.tipo==="fb"?'<span class="tipo-badge tipo-fb">Completar</span>':'<span class="tipo-badge tipo-ro">Ordenar</span>';
+    let inner="";
+    if(item.tipo==="mc"){inner=`<div class="opcoes">${item.opts.map((op,oi)=>`<div class="opcao ${respostas[qi]===oi?'selecionada':''}" onclick="selMC(${qi},${oi})"><span class="opcao-letra">${L[oi]}</span><span>${op}</span></div>`).join("")}</div>`;}
+    else if(item.tipo==="fb"){const v=respostas[qi]!==undefined?respostas[qi]:"";inner=`<input class="fill-input" id="fi-${qi}" type="text" placeholder="Escreva sua resposta..." value="${v}" oninput="selFB(${qi},this.value)" ${enviado?"disabled":""}>`;}
+    else{if(!reorderState[qi])reorderState[qi]={bank:[...item.palavras],placed:[]};inner=renderRO(qi);}
+    card.innerHTML=`<div class="q-num">${qi+1}</div>${tb}<div class="q-texto">${item.q}</div>${inner}<div class="feedback" id="fb-${qi}"></div>`;
+    area.appendChild(card);
+  });
+  atualizarProgress();
+  if(enviado)aplicarBloqueio();
+}
+function renderRO(qi){
+  const s=reorderState[qi];
+  const bank=s.bank.length?s.bank.map((w,wi)=>`<span class="word-chip" onclick="moverFrase(${qi},${wi})">${w}</span>`).join(""):"<span style='color:var(--cinza);font-size:12px'>Todas usadas!</span>";
+  const placed=s.placed.length?s.placed.map((w,pi)=>`<span class="answer-slot" onclick="devolver(${qi},${pi})">${w}</span>`).join(""):"<span style='color:var(--cinza);font-size:12px'>Clique nas palavras acima...</span>";
+  return `<div class="reorder-area" id="ro-${qi}"><div class="ro-label">Banco de palavras (clique para adicionar):</div><div class="words-bank" id="bank-${qi}">${bank}</div><div class="ro-label">Sua frase (clique para devolver):</div><div class="answer-slots" id="placed-${qi}">${placed}</div></div>`;
+}
+function moverFrase(qi,wi){if(enviado)return;const s=reorderState[qi];s.placed.push(s.bank[wi]);s.bank.splice(wi,1);respostas[qi]=s.placed.join(" ");atualizarRO(qi);atualizarProgress();salvar();}
+function devolver(qi,pi){if(enviado)return;const s=reorderState[qi];s.bank.push(s.placed[pi]);s.placed.splice(pi,1);if(s.placed.length===0)delete respostas[qi];else respostas[qi]=s.placed.join(" ");atualizarRO(qi);atualizarProgress();salvar();}
+function atualizarRO(qi){const ro=document.getElementById("ro-"+qi);if(!ro)return;const s=reorderState[qi];
+  ro.querySelector("#bank-"+qi).innerHTML=s.bank.length?s.bank.map((w,wi)=>`<span class="word-chip" onclick="moverFrase(${qi},${wi})">${w}</span>`).join(""):"<span style='color:var(--cinza);font-size:12px'>Todas usadas!</span>";
+  ro.querySelector("#placed-"+qi).innerHTML=s.placed.length?s.placed.map((w,pi)=>`<span class="answer-slot" onclick="devolver(${qi},${pi})">${w}</span>`).join(""):"<span style='color:var(--cinza);font-size:12px'>Clique nas palavras acima...</span>";
+  document.getElementById("q-"+qi).classList.toggle("respondida",respostas[qi]!==undefined);}
+function selMC(qi,oi){if(enviado)return;respostas[qi]=oi;salvar();const c=document.getElementById("q-"+qi);c.classList.add("respondida");c.querySelectorAll(".opcao").forEach((op,idx)=>op.classList.toggle("selecionada",idx===oi));atualizarProgress();}
+function selFB(qi,val){if(enviado)return;if(val.trim())respostas[qi]=val.trim();else delete respostas[qi];document.getElementById("q-"+qi).classList.toggle("respondida",!!val.trim());atualizarProgress();salvar();}
+function atualizarProgress(){
+  const total=SIM.length,resp=Object.keys(respostas).length,pct=Math.round(resp/total*100);
+  document.getElementById("progTxt").textContent=resp+" de "+total+" respondidas";
+  document.getElementById("progPct").textContent=pct+"%";document.getElementById("progFill").style.width=pct+"%";
+  const btn=document.getElementById("btnEnviar");
+  if(resp===total&&!enviado){btn.classList.remove("desabilitado");btn.classList.add("ativo");}
+  else if(!enviado){btn.classList.add("desabilitado");btn.classList.remove("ativo");}
+}
+function normaliza(s){return String(s).trim().toLowerCase().replace(/\s+/g," ").replace(/[¿?¡!.,]/g,"").trim();}
+function verificar(item,resp){
+  if(resp===undefined)return false;
+  if(item.tipo==="mc")return resp===item.correta;
+  if(item.tipo==="fb")return item.alternativas.some(a=>normaliza(a)===normaliza(resp));
+  if(item.tipo==="ro")return normaliza(resp)===normaliza(item.correta);
+  return false;
+}
+function tentarEnviar(){
+  if(enviado)return;
+  const faltam=SIM.map((_,i)=>respostas[i]===undefined?i:null).filter(x=>x!==null);
+  if(faltam.length>0){document.getElementById("aviso").classList.add("show");
+    faltam.forEach(i=>{const c=document.getElementById("q-"+i);c.classList.add("faltando");setTimeout(()=>c.classList.remove("faltando"),600);});
+    document.getElementById("q-"+faltam[0]).scrollIntoView({behavior:"smooth",block:"center"});return;}
+  document.getElementById("aviso").classList.remove("show");enviado=true;
+  let ac=0;SIM.forEach((item,qi)=>{if(verificar(item,respostas[qi]))ac++;});
+  codigoGerado=localStorage.getItem(CK);
+  if(!codigoGerado||!codigoGerado.startsWith("SIM-"+String(ac).padStart(2,"0"))){codigoGerado=gerarCodigo(ac);localStorage.setItem(CK,codigoGerado);}
+  const total=SIM.length,pct=Math.round(ac/total*100);
+  let emo,tit,msg;
+  if(ac===total){emo="🏆";tit="¡PERFECTO!";msg="Acertou tudo! Está mais que preparada para a prova!";}
+  else if(pct>=75){emo="🎉";tit="¡Excelente!";msg=ac+" de "+total+" — ótimo desempenho! Revise os erros.";}
+  else if(pct>=55){emo="🙂";tit="¡Bien!";msg=ac+" de "+total+" — bom caminho! Revise os temas que errou.";}
+  else{emo="💪";tit="¡Sigue practicando!";msg=ac+" de "+total+" — volte ao resumo e à leitura guiada!";}
+  document.getElementById("resEmo").textContent=emo;document.getElementById("resTit").textContent=tit;
+  document.getElementById("resNota").textContent=ac+"/"+total;document.getElementById("resMsg").textContent=msg;
+  document.getElementById("resCod").textContent=codigoGerado;document.getElementById("overlay").classList.add("visivel");
+  document.getElementById("resBarra").classList.add("visivel");document.getElementById("rbNota").textContent=ac+"/"+total;document.getElementById("rbCodigo").textContent=codigoGerado;
+  const btn=document.getElementById("btnEnviar");btn.classList.remove("ativo");btn.classList.add("desabilitado");btn.textContent="Simulado enviado";
+  document.getElementById("gabSection").style.display="block";aplicarBloqueio();salvar();
+}
+function aplicarBloqueio(){
+  const L=["A","B","C","D"];
+  SIM.forEach((item,qi)=>{
+    const card=document.getElementById("q-"+qi);if(!card)return;card.classList.add("bloqueada");
+    const ac=verificar(item,respostas[qi]);
+    if(item.tipo==="mc"){card.querySelectorAll(".opcao").forEach((op,oi)=>{op.classList.remove("selecionada");if(oi===item.correta)op.classList.add("resposta-certa");if(respostas[qi]===oi)op.classList.add(oi===item.correta?"correta":"errada");});}
+    if(item.tipo==="fb"){const inp=card.querySelector(".fill-input");if(inp){inp.disabled=true;inp.style.borderColor=ac?"var(--verde-bd)":"var(--vermelho-bd)";inp.style.background=ac?"var(--verde-bg)":"var(--vermelho-bg)";}}
+    if(item.tipo==="ro"){const sl=card.querySelector(".answer-slots");if(sl){sl.style.borderColor=ac?"var(--verde-bd)":"var(--vermelho-bd)";sl.style.background=ac?"var(--verde-bg)":"var(--vermelho-bg)";}}
+    const fb=card.querySelector(".feedback");fb.classList.add("show",ac?"acertou":"errou");
+    if(ac){fb.innerHTML=`<div class="ft">✅ ¡Correcto!</div>${item.exp}`;}
+    else{let extra="";
+      if(item.tipo==="mc"&&item.erradas){extra='<div class="erradas">'+Object.entries(item.erradas).map(([i,e])=>`<p><b>${L[i]})</b> ${e}</p>`).join("")+'</div>';}
+      else{extra=`<div style="margin-top:5px;font-size:12px">Sua resposta: <em style="color:#fca5a5">${respostas[qi]||"(vazio)"}</em></div>`;}
+      const corr=item.tipo==="mc"?L[item.correta]+") "+item.opts[item.correta]:item.correta;
+      fb.innerHTML=`<div class="ft">❌ Incorreto</div><div><b style="color:#bbf7d0">Correta: ${corr}</b></div><div style="margin-top:5px">${item.exp}</div>${extra}`;}
+  });
+}
+function fecharResultado(){document.getElementById("overlay").classList.remove("visivel");document.getElementById("gabSection").scrollIntoView({behavior:"smooth"});}
+function liberarGabarito(){
+  const dig=document.getElementById("codigoInput").value.trim().toUpperCase();
+  const correto=(localStorage.getItem(CK)||codigoGerado||"").toUpperCase();
+  if(dig!==correto){document.getElementById("codigoErro").classList.add("show");return;}
+  document.getElementById("codigoErro").classList.remove("show");
+  document.getElementById("rbStatus").className="rb-status liberado";document.getElementById("rbStatus").textContent="Gabarito liberado";
+  document.getElementById("gabLista").style.display="block";
+  const L=["A","B","C","D"],tl={mc:"Escolha",fb:"Completar",ro:"Ordenar"};let html="";
+  SIM.forEach((item,qi)=>{
+    const ac=verificar(item,respostas[qi]);
+    const ra=item.tipo==="mc"?(respostas[qi]!==undefined?L[respostas[qi]]+") "+item.opts[respostas[qi]]:"(sem resposta)"):(respostas[qi]||"(sem resposta)");
+    const corr=item.tipo==="mc"?L[item.correta]+") "+item.opts[item.correta]:item.correta;
+    let erradasHTML="";if(item.tipo==="mc"&&item.erradas){erradasHTML=Object.entries(item.erradas).map(([i,e])=>`<div class="gab-errada"><b>${L[i]})</b> ${item.opts[i]} — ${e}</div>`).join("");}
+    html+=`<div class="gab-item"><div class="gab-tipo">${tl[item.tipo]}</div><div class="gab-q">${qi+1}. ${item.q} ${ac?'✅':'❌'}</div>
+    ${!ac?`<div style="font-size:12px;color:#fca5a5;margin-bottom:4px">Sua resposta: <em>${ra}</em></div>`:''}
+    <div class="gab-correta">✅ Correta: ${corr}</div><div class="gab-exp">${item.exp}</div>${erradasHTML}</div>`;
+  });
+  document.getElementById("gabLista").innerHTML=html;
+}
+/* salvamento */
+function salvar(){const d={respostas,reorderState,enviado,codigo:codigoGerado,ts:Date.now()};try{localStorage.setItem(SK,JSON.stringify(d));const dt=new Date();document.getElementById("saveInfo").textContent="💾 Salvo às "+dt.toLocaleTimeString('pt-BR').slice(0,5);}catch(e){}}
+function carregar(){try{const d=JSON.parse(localStorage.getItem(SK)||"null");if(d){respostas=d.respostas||{};reorderState=d.reorderState||{};enviado=d.enviado||false;codigoGerado=d.codigo||"";
+  if(d.ts){const dt=new Date(d.ts);document.getElementById("saveInfo").textContent="💾 Último acesso: "+dt.toLocaleString('pt-BR').slice(0,17);}
+  if(enviado){document.getElementById("gabSection").style.display="block";let ac=0;SIM.forEach((it,i)=>{if(verificar(it,respostas[i]))ac++;});
+    document.getElementById("resBarra").classList.add("visivel");document.getElementById("rbNota").textContent=ac+"/"+SIM.length;document.getElementById("rbCodigo").textContent=codigoGerado;
+    const btn=document.getElementById("btnEnviar");btn.classList.add("desabilitado");btn.textContent="Simulado enviado";}}}catch(e){}}
+function exportar(){const blob=new Blob([JSON.stringify({respostas,reorderState,enviado,codigo:codigoGerado},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="simulado_espanhol_6ano_progresso.json";a.click();}
+function importar(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const d=JSON.parse(e.target.result);respostas=d.respostas||{};reorderState=d.reorderState||{};enviado=d.enviado||false;codigoGerado=d.codigo||"";if(codigoGerado)localStorage.setItem(CK,codigoGerado);salvar();render();alert("Progresso importado!");}catch(x){alert("Arquivo inválido.");}};r.readAsText(f);}
+function zerar(){if(confirm("Zerar o simulado? (para outra criança usar)")){localStorage.removeItem(SK);localStorage.removeItem(CK);respostas={};reorderState={};enviado=false;codigoGerado="";document.getElementById("gabSection").style.display="none";document.getElementById("resBarra").classList.remove("visivel");const btn=document.getElementById("btnEnviar");btn.textContent="Enviar Simulado";render();window.scrollTo(0,0);}}
+
+carregar();render();
+</script>
+</body>
+</html>

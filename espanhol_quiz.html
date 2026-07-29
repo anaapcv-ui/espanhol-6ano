@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Español · Patio Latino (6º ano)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#fff6e6;--card:#ffffff;--borda:#f4dcae;
+--sol:#ffbe0b;--sol2:#f59e00;--naranja:#ff8c3b;--coral:#ff5d6c;
+--cielo:#2ba7d6;--cielo2:#1f87b5;--morado:#8a5cd0;
+--verde-ok:#249a5a;--verde-bg:#e6f8ee;--verde-bd:#a5e2c1;
+--texto:#4a3520;--texto2:#8a7355;--vermelho-bg:#fdeceb;--cinza-bg:#f3ede2;
+--sombra:0 6px 22px rgba(180,120,30,.15);--raio:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:'Nunito',sans-serif;color:var(--texto);min-height:100vh;
+background-image:radial-gradient(circle at 12% 8%,rgba(255,190,11,.18) 0,transparent 36%),radial-gradient(circle at 90% 92%,rgba(43,167,214,.14) 0,transparent 38%);}
+.papel{height:20px;background:linear-gradient(135deg,transparent 49%,var(--coral) 50%) 0 0/20px 20px repeat-x,linear-gradient(-135deg,transparent 49%,var(--coral) 50%) 10px 0/20px 20px repeat-x}
+.header{background:linear-gradient(135deg,#ffbe0b 0%,#ff8c3b 60%,#ff5d6c 100%);color:#fff;padding:26px 20px 22px;text-align:center;position:relative;overflow:hidden;border-bottom:5px solid var(--sol2)}
+.header::after{content:'🎒 ✏️ 📓 📐 ✂️ 🖍️ 🌞 🎉';position:absolute;bottom:5px;left:0;right:0;font-size:16px;opacity:.22;letter-spacing:7px;white-space:nowrap}
+.badge{display:inline-block;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.6);font-size:11px;font-weight:800;letter-spacing:2px;padding:4px 14px;border-radius:20px;margin-bottom:10px;text-transform:uppercase}
+.header h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(28px,8vw,46px);text-shadow:2px 2px 0 rgba(214,90,0,.30);margin-bottom:3px}
+.header p{font-size:13.5px;font-weight:800;opacity:.94}
+.resultado-barra{display:none;background:linear-gradient(135deg,#ff8c3b,#ff5d6c);border-bottom:3px solid var(--sol2);padding:10px 18px;position:sticky;top:0;z-index:150;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.resultado-barra.visivel{display:block}
+.rb-inner{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;max-width:700px;margin:0 auto}
+.rb-nota{font-family:'Baloo 2',sans-serif;font-size:22px;color:#fff}
+.rb-codigo{background:rgba(255,255,255,.9);border:1px solid #fff;padding:4px 14px;border-radius:8px;font-weight:900;font-size:18px;letter-spacing:2px;color:var(--coral)}
+.rb-status{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:800}
+.rb-status.bloqueado{background:rgba(255,255,255,.25);color:#fff}
+.rb-status.liberado{background:rgba(75,227,166,.4);color:#063}
+.progress-container{background:#fff;border-bottom:1px solid var(--borda);padding:11px 18px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(180,120,30,.08)}
+.progress-info{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--texto2);margin-bottom:7px}
+.progress-bar{height:9px;background:#f2e6cd;border-radius:5px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--sol),var(--naranja));border-radius:5px;transition:width .4s ease;width:0}
+.save-panel{background:#fff;border-bottom:1px solid var(--borda);padding:8px 18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--texto2)}
+.save-panel .info{flex:1;min-width:140px}
+.btn-sp{background:#fff;border:1.5px solid var(--naranja);color:var(--sol2);padding:5px 11px;border-radius:8px;font-size:11.5px;cursor:pointer;font-family:'Nunito';font-weight:800;transition:all .2s}
+.btn-sp:hover{background:var(--naranja);color:#fff}
+.btn-sp.danger{border-color:var(--coral);color:var(--coral)}
+.btn-sp.danger:hover{background:var(--coral);color:#fff}
+.content{max-width:720px;margin:0 auto;padding:18px 16px 120px}
+.intro-box{background:var(--card);border:1px dashed var(--naranja);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;color:var(--texto2);margin-bottom:16px}
+.intro-box b{color:var(--coral)}
+.q-card{background:var(--card);border:1.5px solid var(--borda);border-radius:var(--raio);padding:18px;margin-bottom:13px;box-shadow:var(--sombra);position:relative;overflow:hidden}
+.q-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,var(--sol),var(--naranja))}
+.q-card.faltando{border-color:var(--coral);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--sol);color:#7a4d00;font-weight:900;font-size:13px;margin-bottom:10px}
+.q-card.respondida .q-num{background:var(--naranja);color:#fff}
+.q-texto{font-size:15px;font-weight:800;line-height:1.5;color:var(--texto);margin-bottom:13px}
+.q-texto .es{color:var(--morado);font-style:italic}
+.q-audio{border:none;background:var(--sol);color:#7a4d00;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:800;cursor:pointer;margin-left:6px;font-family:'Nunito'}
+.q-audio:hover{background:var(--naranja);color:#fff}
+.opcoes{display:flex;flex-direction:column;gap:8px}
+.opcao{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:1.5px solid #f0e2c4;border-radius:10px;cursor:pointer;transition:all .18s;font-size:14px;line-height:1.4;color:var(--texto);background:#fffdf6}
+.opcao:hover{border-color:var(--sol);background:#fff7e3}
+.opcao.selecionada{border-color:var(--naranja);background:#ffeccd;font-weight:800}
+.opcao-letra{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:900;background:#f2e6cd;color:var(--texto2);flex-shrink:0}
+.opcao.selecionada .opcao-letra{background:var(--naranja);color:#fff}
+.opcao.resposta-certa{border-color:var(--verde-bd);background:var(--verde-bg)}
+.opcao.correta{border-color:var(--verde-ok);background:var(--verde-bg);font-weight:800}
+.opcao.correta .opcao-letra{background:var(--verde-ok);color:#fff}
+.opcao.errada{border-color:var(--coral);background:var(--vermelho-bg)}
+.opcao.errada .opcao-letra{background:var(--coral);color:#fff}
+.q-card.bloqueada .opcao{cursor:default;pointer-events:none}
+.feedback{display:none;margin-top:12px;border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.5}
+.feedback.show{display:block}
+.feedback.acertou{background:var(--verde-bg);border:1px solid var(--verde-bd);color:#0e6e4a}
+.feedback.errou{background:var(--vermelho-bg);border:1px solid #f3b6b1;color:#a01c14}
+.feedback .ft{font-weight:900;margin-bottom:3px}
+.feedback .erradas{margin-top:7px;font-size:12px;color:var(--texto2)}
+.feedback .erradas p{margin-bottom:3px}
+.barra-fixa{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--borda);padding:12px 16px;z-index:120;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.barra-inner{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.aviso{display:none;color:var(--coral);font-size:12.5px;font-weight:800;flex:1}
+.aviso.show{display:block}
+.btn-enviar{flex:1;min-width:140px;background:var(--naranja);color:#fff;border:none;padding:13px;border-radius:12px;font-family:'Nunito';font-size:15px;font-weight:900;cursor:pointer;transition:all .2s}
+.btn-enviar.desabilitado{background:#e9cfa8;cursor:not-allowed}
+.btn-enviar.ativo:hover{background:var(--sol2)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(74,53,32,.55);z-index:200;align-items:center;justify-content:center;padding:20px}
+.overlay.visivel{display:flex}
+.res-modal{background:#fff;border-radius:22px;padding:28px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.res-modal .emo{font-size:54px}
+.res-modal h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:30px;color:var(--sol2);margin:6px 0}
+.res-modal .nota{font-size:40px;font-weight:900;color:var(--coral);margin:4px 0}
+.res-modal .msg{font-size:14px;color:var(--texto2);line-height:1.5;margin-bottom:14px}
+.res-modal .cod-label{font-size:12px;color:var(--texto2);font-weight:800}
+.res-modal .cod{font-size:26px;font-weight:900;letter-spacing:3px;color:var(--morado);background:#f3eefb;border-radius:12px;padding:8px;margin:6px 0 14px}
+.res-modal button{background:var(--naranja);color:#fff;border:none;padding:12px 24px;border-radius:12px;font-family:'Nunito';font-weight:900;font-size:14px;cursor:pointer}
+.gab-section{display:none;margin-top:24px;background:var(--card);border:1.5px solid var(--borda);border-radius:var(--raio);padding:20px;box-shadow:var(--sombra)}
+.gab-section h2{font-size:20px;color:var(--sol2);margin-bottom:6px;text-align:center}
+.gab-section .sub{font-size:13px;color:var(--texto2);text-align:center;margin-bottom:14px}
+.codigo-area{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.codigo-area input{padding:11px 14px;border:1.5px solid var(--naranja);border-radius:10px;font-family:'Nunito';font-weight:900;font-size:16px;letter-spacing:2px;text-align:center;width:190px;text-transform:uppercase;color:var(--morado)}
+.codigo-area button{background:var(--sol2);color:#fff;border:none;padding:11px 18px;border-radius:10px;font-weight:900;cursor:pointer;font-family:'Nunito'}
+.codigo-erro{display:none;color:var(--coral);font-size:12.5px;font-weight:800;text-align:center;margin-bottom:8px}
+.codigo-erro.show{display:block}
+.gab-lista{display:none}
+.gab-item{border-bottom:1px solid #f0e2c4;padding:12px 0}
+.gab-item:last-child{border-bottom:none}
+.gab-q{font-size:14px;font-weight:800;color:var(--texto);margin-bottom:6px}
+.gab-correta{background:var(--verde-bg);border:1px solid var(--verde-bd);border-radius:8px;padding:7px 11px;font-size:13px;color:#0e6e4a;font-weight:800;margin-bottom:5px}
+.gab-exp{font-size:12.5px;color:var(--texto2);line-height:1.5;margin-bottom:5px}
+.gab-errada{background:var(--cinza-bg);border-radius:8px;padding:6px 10px;font-size:12px;color:#7a624a;margin-bottom:3px}
+.footer{text-align:center;font-size:12px;color:var(--texto2);padding:20px 20px 30px}
+</style>
+</head>
+<body>
+<div class="papel"></div>
+<div class="header">
+  <span class="badge">Quiz · Prova 03/08/2026</span>
+  <h1>Quiz Patio Latino ☀️</h1>
+  <p>15 questões · Espanhol · Cap. 5 La Escuela · 6º ano</p>
+</div>
+
+<div class="resultado-barra" id="resBarra">
+  <div class="rb-inner">
+    <span class="rb-nota" id="rbNota">0/15</span>
+    <span class="rb-codigo" id="rbCodigo">MED-00-XX</span>
+    <span class="rb-status bloqueado" id="rbStatus">Gabarito bloqueado</span>
+  </div>
+</div>
+
+<div class="progress-container">
+  <div class="progress-info"><span id="progTxt">0 de 15 respondidas</span><span id="progPct">0%</span></div>
+  <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+</div>
+<div class="save-panel">
+  <span class="info" id="saveInfo">💾 Suas respostas são salvas automaticamente.</span>
+  <button class="btn-sp" onclick="exportar()">📥 Exportar</button>
+  <button class="btn-sp" onclick="document.getElementById('impF').click()">📤 Importar</button>
+  <button class="btn-sp danger" onclick="zerar()">🗑️ Zerar</button>
+  <input type="file" id="impF" accept=".json" style="display:none" onchange="importar(event)">
+</div>
+
+<div class="content">
+  <div class="intro-box">☀️ Responda <b>todas as 15 questões</b> e clique em <b>Enviar</b>. Você vai receber um <b>código</b> — entregue à sua mãe. Com o código, o <b>gabarito comentado</b> é liberado. Depois de enviar, não dá para mudar as respostas. Clique no botão <b>🔊 ouvir</b> nas frases em espanhol. ¡Vamos!</div>
+  <div id="quizArea"></div>
+  <div class="gab-section" id="gabSection">
+    <h2>🔑 Gabarito Comentado</h2>
+    <p class="sub">Digite o código que apareceu no resultado para liberar.</p>
+    <div class="codigo-area">
+      <input type="text" id="codigoInput" placeholder="MED-__-__" maxlength="9">
+      <button onclick="liberarGabarito()">Liberar</button>
+    </div>
+    <p class="codigo-erro" id="codigoErro">Código incorreto. Confira com a sua mãe.</p>
+    <div class="gab-lista" id="gabLista"></div>
+  </div>
+</div>
+
+<div class="barra-fixa">
+  <div class="barra-inner">
+    <span class="aviso" id="aviso">⚠️ Responda todas as questões antes de enviar!</span>
+    <button class="btn-enviar desabilitado" id="btnEnviar" onclick="tentarEnviar()">Enviar Quiz</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="res-modal">
+    <div class="emo" id="resEmo">🎉</div>
+    <h2 id="resTit">¡Muy bien!</h2>
+    <div class="nota" id="resNota">0/15</div>
+    <div class="msg" id="resMsg"></div>
+    <div class="cod-label">Seu código (entregue à mamãe):</div>
+    <div class="cod" id="resCod">MED-00-XX</div>
+    <button onclick="fecharResultado()">Ver gabarito</button>
+  </div>
+</div>
+
+<div class="footer">Quiz Patio Latino · Espanhol · Cap. 5 · 6º ano · Kit de estudos</div>
+
+<script>
+function speak(txt){if(!('speechSynthesis' in window)){alert('Seu navegador não tem áudio de voz. Tente o Chrome.');return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='es-ES';u.rate=0.82;const vs=window.speechSynthesis.getVoices();const es=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('es'));if(es)u.voice=es;window.speechSynthesis.speak(u);}
+if('speechSynthesis' in window){window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();}
+
+const QUIZ=[
+{q:'Como se diz <span class="es">Matemática</span> em espanhol?',opts:["Matemática","Matemáticas","Matematica","Matemátika"],correta:1,exp:"Em espanhol é 'Matemáticas', sempre no plural.",erradas:{0:"'Matemática' é português.",2:"Falta o acento e o 's': é Matemátic-a-s.",3:"não se escreve com 'k' em espanhol."}},
+{q:'Qual matéria "estudia y narra los principales acontecimientos del mundo antiguo y contemporáneo"?',opts:["Geografía","Historia","Ciencias","Arte"],correta:1,exp:"É a Historia (História), que estuda os acontecimentos do passado.",erradas:{0:"Geografía estuda a descrição e a localização do planeta.",2:"Ciencias estuda a natureza e os seres vivos.",3:"Arte estuda expressões artísticas."}},
+{q:'O <span class="es">fin de semana</span> é formado por quais dias?',opts:["viernes y sábado","sábado y domingo","domingo y lunes","jueves y viernes"],correta:1,exp:"El fin de semana = sábado y domingo (sábado e domingo).",erradas:{0:"viernes é sexta, ainda é dia de semana.",2:"lunes (segunda) já é dia útil.",3:"jueves e viernes são quinta e sexta."}},
+{q:'Em espanhol, os dias da semana se escrevem com:',opts:["letra maiúscula","letra minúscula","hífen","acento sempre"],correta:1,exp:"Diferente do inglês, em espanhol os dias vão em letra minúscula: lunes, martes...",erradas:{0:"maiúscula é usada no inglês (Monday), não no espanhol.",2:"não se usa hífen.",3:"só 'miércoles' e 'sábado' têm acento."}},
+{q:'Qual objeto "sirve para borrar lo escrito"?',opts:["la regla","la goma","las tijeras","el lápiz"],correta:1,exp:"La goma = a borracha, serve para apagar.",erradas:{0:"la regla = a régua (traça linhas).",2:"las tijeras = a tesoura (corta).",3:"el lápiz = o lápis (escreve)."}},
+{q:'Qual objeto "sirve para cortar papeles"?',opts:["el pegamento","las tijeras","el cuaderno","la carpeta"],correta:1,exp:"Las tijeras = a tesoura, servem para cortar.",erradas:{0:"el pegamento = a cola (para colar).",2:"el cuaderno = o caderno.",3:"la carpeta = a pasta/fichário."}},
+{q:'"Objeto en el que se guardan los útiles escolares, como el bolígrafo y la goma":',opts:["el cuaderno","el estuche","la regla","el libro"],correta:1,exp:"El estuche = o estojo, onde se guardam os materiais.",erradas:{0:"el cuaderno = o caderno.",2:"la regla = a régua.",3:"el libro = o livro."}},
+{q:'Como se pergunta as horas em espanhol?',opts:["¿Cuántos años tienes?","¿Qué hora es?","¿Cómo estás?","¿Dónde está?"],correta:1,exp:"¿Qué hora es? = Que horas são?",erradas:{0:"pergunta a idade.",2:"pergunta como você está.",3:"pergunta onde algo está."}},
+{q:'<span class="es">Son las cinco menos cuarto.</span> Que horas são?',opts:["5h15","4h45","5h45","4h15"],correta:1,exp:"'menos cuarto' = faltam 15 minutos. Cinco menos cuarto = 4h45.",erradas:{0:"5h15 seria 'las cinco y cuarto'.",2:"5h45 seria 'las seis menos cuarto'.",3:"4h15 seria 'las cuatro y cuarto'."}},
+{q:'Complete (verbo <span class="es">ir</span>): <span class="es">Mis amigos ____ a la clase de Arte.</span>',opts:["va","van","vamos","voy"],correta:1,exp:"Com 'mis amigos' (eles) usamos 'van'.",erradas:{0:"'va' é para él/ella (uma pessoa).",2:"'vamos' é para nosotros (nós).",3:"'voy' é para yo (eu)."}},
+{q:'Complete (verbo <span class="es">dar</span>): <span class="es">La profesora ____ ocho clases.</span>',opts:["doy","das","da","dan"],correta:2,exp:"Com 'la profesora' (ela) usamos 'da'.",erradas:{0:"'doy' é para yo (eu).",1:"'das' é para tú (você).",3:"'dan' é para ellos (eles)."}},
+{q:'Complete (verbo <span class="es">ir</span>): <span class="es">Yo ____ a la escuela todos los días.</span>',opts:["voy","va","vas","van"],correta:0,exp:"Com 'yo' (eu) usamos 'voy'.",erradas:{1:"'va' é para él/ella.",2:"'vas' é para tú.",3:"'van' é para ellos."}},
+{q:'Complete com o advérbio de lugar: <span class="es">El cuaderno está ____ del estuche.</span> (dentro)',opts:["encima","dentro","lejos","detrás"],correta:1,exp:"dentro de = dentro de. O caderno está dentro do estojo.",erradas:{0:"encima = em cima.",2:"lejos = longe.",3:"detrás = atrás."}},
+{q:'A palavra espanhola <span class="es">la goma</span> significa:',opts:["a goma de mascar","a borracha (de apagar)","a cola","o chiclete"],correta:1,exp:"Falso amigo! 'la goma' = a borracha de apagar.",erradas:{0:"não é goma de mascar.",2:"cola = el pegamento.",3:"chiclete = el chicle."}},
+{q:'Pretérito (passado): <span class="es">Ayer ____ Matemáticas.</span> (verbo estudiar, eu)',opts:["estudio","estudié","estudiaré","estudiaba"],correta:1,exp:"Ayer (ontem) pede passado. Eu = 'estudié'.",erradas:{0:"'estudio' é presente (estudo).",2:"'estudiaré' é futuro (estudarei).",3:"'estudiaba' é o pretérito imperfeito (estudava), não é o indefinido."}}
+];
+
+const SK="espanhol_6ano_quiz_v1",CK="espanhol_6ano_quiz_codigo_v1";
+let respostas={},enviado=false,codigoGerado="";
+
+function letrasRandom(){const L="ABCDEFGHJKLMNPQRSTUVWXYZ";return L[Math.floor(Math.random()*L.length)]+L[Math.floor(Math.random()*L.length)];}
+function gerarCodigo(ac){const xx=String(ac).padStart(2,"0");return "MED-"+xx+"-"+letrasRandom();}
+
+function render(){
+  const area=document.getElementById("quizArea");area.innerHTML="";
+  const L=["A","B","C","D"];
+  QUIZ.forEach((item,qi)=>{
+    const card=document.createElement("div");
+    card.className="q-card"+(respostas[qi]!==undefined?" respondida":"");card.id="q-"+qi;
+    const audio=item.audio?`<button class="q-audio" onclick="speak('${item.audio.replace(/'/g,"\\'")}')">🔊 ouvir</button>`:"";
+    const ops=item.opts.map((op,oi)=>`<div class="opcao ${respostas[qi]===oi?'selecionada':''}" onclick="selecionar(${qi},${oi})"><span class="opcao-letra">${L[oi]}</span><span>${op}</span></div>`).join("");
+    card.innerHTML=`<div class="q-num">${qi+1}</div><div class="q-texto">${item.q}${audio}</div><div class="opcoes">${ops}</div><div class="feedback" id="fb-${qi}"></div>`;
+    area.appendChild(card);
+  });
+  atualizarProgress();
+  if(enviado)aplicarBloqueio();
+}
+function selecionar(qi,oi){if(enviado)return;respostas[qi]=oi;salvar();
+  const card=document.getElementById("q-"+qi);card.classList.add("respondida");
+  card.querySelectorAll(".opcao").forEach((op,idx)=>op.classList.toggle("selecionada",idx===oi));
+  atualizarProgress();}
+function atualizarProgress(){
+  const total=QUIZ.length,resp=Object.keys(respostas).length,pct=Math.round(resp/total*100);
+  document.getElementById("progTxt").textContent=resp+" de "+total+" respondidas";
+  document.getElementById("progPct").textContent=pct+"%";
+  document.getElementById("progFill").style.width=pct+"%";
+  const btn=document.getElementById("btnEnviar");
+  if(resp===total&&!enviado){btn.classList.remove("desabilitado");btn.classList.add("ativo");}
+  else if(!enviado){btn.classList.add("desabilitado");btn.classList.remove("ativo");}
+}
+function tentarEnviar(){
+  if(enviado)return;
+  const faltam=QUIZ.map((_,i)=>respostas[i]===undefined?i:null).filter(x=>x!==null);
+  if(faltam.length>0){document.getElementById("aviso").classList.add("show");
+    faltam.forEach(i=>{const c=document.getElementById("q-"+i);c.classList.add("faltando");setTimeout(()=>c.classList.remove("faltando"),600);});
+    document.getElementById("q-"+faltam[0]).scrollIntoView({behavior:"smooth",block:"center"});return;}
+  document.getElementById("aviso").classList.remove("show");enviado=true;
+  let ac=0;QUIZ.forEach((item,qi)=>{if(respostas[qi]===item.correta)ac++;});
+  codigoGerado=localStorage.getItem(CK);
+  if(!codigoGerado||!codigoGerado.startsWith("MED-"+String(ac).padStart(2,"0"))){codigoGerado=gerarCodigo(ac);localStorage.setItem(CK,codigoGerado);}
+  const total=QUIZ.length,pct=Math.round(ac/total*100);
+  let emo,tit,msg;
+  if(ac===total){emo="🏆";tit="¡PERFECTO!";msg="Acertou tudo! Você está pronta para a prova!";}
+  else if(pct>=73){emo="🎉";tit="¡Muy bien!";msg=ac+" de "+total+" — ótimo! Revise os erros no gabarito.";}
+  else if(pct>=53){emo="🙂";tit="¡Bien!";msg=ac+" de "+total+" — bom caminho! Revise os temas que errou.";}
+  else{emo="💪";tit="¡Ánimo!";msg=ac+" de "+total+" — volte ao resumo e tente de novo!";}
+  document.getElementById("resEmo").textContent=emo;document.getElementById("resTit").textContent=tit;
+  document.getElementById("resNota").textContent=ac+"/"+total;document.getElementById("resMsg").textContent=msg;
+  document.getElementById("resCod").textContent=codigoGerado;document.getElementById("overlay").classList.add("visivel");
+  document.getElementById("resBarra").classList.add("visivel");document.getElementById("rbNota").textContent=ac+"/"+total;document.getElementById("rbCodigo").textContent=codigoGerado;
+  const btn=document.getElementById("btnEnviar");btn.classList.remove("ativo");btn.classList.add("desabilitado");btn.textContent="Quiz enviado";
+  document.getElementById("gabSection").style.display="block";aplicarBloqueio();salvar();
+}
+function aplicarBloqueio(){
+  const L=["A","B","C","D"];
+  QUIZ.forEach((item,qi)=>{
+    const card=document.getElementById("q-"+qi);if(!card)return;card.classList.add("bloqueada");
+    const acertou=respostas[qi]===item.correta;
+    card.querySelectorAll(".opcao").forEach((op,oi)=>{op.classList.remove("selecionada");
+      if(oi===item.correta)op.classList.add("resposta-certa");
+      if(respostas[qi]===oi)op.classList.add(oi===item.correta?"correta":"errada");});
+    const fb=card.querySelector(".feedback");fb.classList.add("show",acertou?"acertou":"errou");
+    if(acertou){fb.innerHTML=`<div class="ft">✅ ¡Correcto!</div>${item.exp}`;}
+    else{let extra="";if(item.erradas){extra='<div class="erradas">'+Object.entries(item.erradas).map(([i,e])=>`<p><b>${L[i]})</b> ${e}</p>`).join("")+'</div>';}
+      fb.innerHTML=`<div class="ft">❌ Incorreto</div><div><b>Correta: ${L[item.correta]}) ${item.opts[item.correta]}</b></div><div style="margin-top:5px">${item.exp}</div>${extra}`;}
+  });
+}
+function fecharResultado(){document.getElementById("overlay").classList.remove("visivel");document.getElementById("gabSection").scrollIntoView({behavior:"smooth"});}
+function liberarGabarito(){
+  const dig=document.getElementById("codigoInput").value.trim().toUpperCase();
+  const correto=(localStorage.getItem(CK)||codigoGerado||"").toUpperCase();
+  if(dig!==correto){document.getElementById("codigoErro").classList.add("show");return;}
+  document.getElementById("codigoErro").classList.remove("show");
+  document.getElementById("rbStatus").className="rb-status liberado";document.getElementById("rbStatus").textContent="Gabarito liberado";
+  document.getElementById("gabLista").style.display="block";
+  const L=["A","B","C","D"];let html="";
+  QUIZ.forEach((item,qi)=>{
+    const acertou=respostas[qi]===item.correta;
+    const ra=respostas[qi]!==undefined?L[respostas[qi]]+") "+item.opts[respostas[qi]]:"(sem resposta)";
+    let erradasHTML="";if(item.erradas){erradasHTML=Object.entries(item.erradas).map(([i,e])=>`<div class="gab-errada"><b>${L[i]})</b> ${item.opts[i]} — ${e}</div>`).join("");}
+    html+=`<div class="gab-item"><div class="gab-q">${qi+1}. ${item.q} ${acertou?'✅':'❌'}</div>
+    ${!acertou?`<div style="font-size:12px;color:var(--coral);margin-bottom:4px">Sua resposta: <em>${ra}</em></div>`:''}
+    <div class="gab-correta">✅ Correta: ${L[item.correta]}) ${item.opts[item.correta]}</div>
+    <div class="gab-exp">${item.exp}</div>${erradasHTML}</div>`;
+  });
+  document.getElementById("gabLista").innerHTML=html;
+}
+function salvar(){const d={respostas,enviado,codigo:codigoGerado,ts:Date.now()};try{localStorage.setItem(SK,JSON.stringify(d));const dt=new Date();document.getElementById("saveInfo").textContent="💾 Salvo às "+dt.toLocaleTimeString('pt-BR').slice(0,5);}catch(e){}}
+function carregar(){try{const d=JSON.parse(localStorage.getItem(SK)||"null");if(d){respostas=d.respostas||{};enviado=d.enviado||false;codigoGerado=d.codigo||"";
+  if(d.ts){const dt=new Date(d.ts);document.getElementById("saveInfo").textContent="💾 Último acesso: "+dt.toLocaleString('pt-BR').slice(0,17);}
+  if(enviado){document.getElementById("gabSection").style.display="block";let ac=0;QUIZ.forEach((it,i)=>{if(respostas[i]===it.correta)ac++;});
+    document.getElementById("resBarra").classList.add("visivel");document.getElementById("rbNota").textContent=ac+"/"+QUIZ.length;document.getElementById("rbCodigo").textContent=codigoGerado;
+    const btn=document.getElementById("btnEnviar");btn.classList.add("desabilitado");btn.textContent="Quiz enviado";}}}catch(e){}}
+function exportar(){const blob=new Blob([JSON.stringify({respostas,enviado,codigo:codigoGerado},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="quiz_espanhol_6ano_progresso.json";a.click();}
+function importar(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const d=JSON.parse(e.target.result);respostas=d.respostas||{};enviado=d.enviado||false;codigoGerado=d.codigo||"";if(codigoGerado)localStorage.setItem(CK,codigoGerado);salvar();render();alert("Progresso importado!");}catch(x){alert("Arquivo inválido.");}};r.readAsText(f);}
+function zerar(){if(confirm("Zerar o quiz? (para outra criança usar)")){localStorage.removeItem(SK);localStorage.removeItem(CK);respostas={};enviado=false;codigoGerado="";document.getElementById("gabSection").style.display="none";document.getElementById("resBarra").classList.remove("visivel");const btn=document.getElementById("btnEnviar");btn.textContent="Enviar Quiz";render();window.scrollTo(0,0);}}
+
+carregar();render();
+</script>
+</body>
+</html>

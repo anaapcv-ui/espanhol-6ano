@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo — Español Cap. 5 · La Escuela (Patio Latino)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#fff6e6;--crema:#fffdf6;--card:#ffffff;--borda:#f4dcae;
+--sol:#ffbe0b;--sol2:#f59e00;--naranja:#ff8c3b;--coral:#ff5d6c;
+--cielo:#2ba7d6;--cielo2:#1f87b5;--verde:#31b06b;--verde2:#249a5a;
+--morado:#8a5cd0;--terracota:#e07a5f;
+--texto:#4a3520;--texto2:#8a7355;--sombra:0 6px 22px rgba(180,120,30,.15);
+--raio:18px;--amarelo-postit:#fff3b0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:'Nunito',sans-serif;color:var(--texto);min-height:100vh;
+background-image:radial-gradient(circle at 12% 8%,rgba(255,190,11,.18) 0,transparent 34%),radial-gradient(circle at 90% 92%,rgba(43,167,214,.14) 0,transparent 38%);}
+/* papel picado */
+.papel{height:22px;background:
+linear-gradient(135deg,transparent 49%,var(--coral) 50%) 0 0/22px 22px repeat-x,
+linear-gradient(-135deg,transparent 49%,var(--coral) 50%) 11px 0/22px 22px repeat-x;
+filter:saturate(1.1);}
+.papel.b2{background:
+linear-gradient(135deg,transparent 49%,var(--cielo) 50%) 0 0/22px 22px repeat-x,
+linear-gradient(-135deg,transparent 49%,var(--cielo) 50%) 11px 0/22px 22px repeat-x;}
+.header{background:linear-gradient(135deg,#ffbe0b 0%,#ff8c3b 60%,#ff5d6c 100%);color:#fff;padding:26px 20px 24px;text-align:center;position:relative;overflow:hidden;border-bottom:5px solid var(--sol2)}
+.header::after{content:'🎒 ✏️ 📓 📐 ✂️ 🖍️ 🌞 🎉 📚 🖊️';position:absolute;bottom:5px;left:0;right:0;font-size:17px;opacity:.22;letter-spacing:6px;white-space:nowrap}
+.badge-prova{display:inline-block;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.55);color:#fff;font-size:11px;font-weight:800;letter-spacing:2px;padding:4px 14px;border-radius:20px;margin-bottom:10px;text-transform:uppercase}
+.header h1{font-family:'Baloo 2',cursive;font-size:clamp(28px,7.5vw,46px);text-shadow:2px 3px 0 rgba(214,90,0,.30);margin-bottom:4px;font-weight:800}
+.header p{font-size:14px;opacity:.97;font-weight:800}
+.intro{max-width:780px;margin:0 auto;padding:18px 16px 4px}
+.intro-box{background:var(--crema);border:1px dashed var(--naranja);border-radius:var(--raio);padding:16px 18px;font-size:14.5px;line-height:1.6;color:var(--texto2)}
+.intro-box b{color:var(--sol2)}
+.nav{position:sticky;top:0;z-index:90;background:rgba(255,246,230,.96);backdrop-filter:blur(6px);border-bottom:2px solid var(--borda);padding:10px 12px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav a{flex:0 0 auto;text-decoration:none;font-size:12.5px;font-weight:800;color:var(--cielo2);background:#fff;border:1.5px solid var(--borda);padding:7px 13px;border-radius:30px;white-space:nowrap;transition:all .2s}
+.nav a:hover{background:var(--cielo);color:#fff;border-color:var(--cielo)}
+.content{max-width:780px;margin:0 auto;padding:18px 16px 80px}
+.sec{margin-bottom:34px;scroll-margin-top:70px}
+.sec-titulo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sec-emoji{font-size:30px;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.15))}
+.sec-titulo h2{font-size:clamp(20px,5vw,27px);color:var(--sol2);font-weight:800;line-height:1.1;font-family:'Baloo 2',sans-serif}
+.sec-titulo small{display:block;font-size:12px;color:var(--texto2);font-weight:700;margin-top:2px}
+/* cards de vocabulário FIXOS */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:11px}
+.vc{background:var(--card);border:1.5px solid var(--borda);border-radius:14px;padding:12px 12px 14px;box-shadow:var(--sombra);text-align:center;position:relative;transition:transform .15s}
+.vc:hover{transform:translateY(-3px)}
+.vc .emo{font-size:30px;display:block;margin-bottom:4px}
+.vc .es{font-size:16px;font-weight:900;color:var(--morado);line-height:1.15}
+.vc .pt{font-size:13px;color:var(--texto2);font-weight:700;margin-top:3px}
+.vc .pt::before{content:'🇧🇷 ';font-size:10px}
+.btn-audio{position:absolute;top:7px;right:7px;width:30px;height:30px;border-radius:50%;border:none;background:var(--sol);color:#7a4d00;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;box-shadow:0 2px 5px rgba(0,0,0,.15)}
+.btn-audio:hover{background:var(--naranja);color:#fff;transform:scale(1.12)}
+.btn-audio:active{transform:scale(.92)}
+/* tabela de conjugação */
+.tabela-wrap{background:var(--card);border:1.5px solid var(--borda);border-radius:14px;padding:14px;box-shadow:var(--sombra);margin-bottom:14px;overflow-x:auto}
+.tabela-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.tabela-head h3{font-size:18px;color:var(--cielo2);font-weight:900;font-family:'Baloo 2',sans-serif}
+.tabela-head .verbo-inf{font-size:12.5px;color:var(--texto2);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:280px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #f3e7cf}
+th{background:linear-gradient(135deg,var(--morado),#a074de);color:#fff;font-weight:800;font-size:12px}
+td:first-child{font-weight:800;color:var(--texto2);font-size:12.5px;white-space:nowrap}
+td b{color:var(--coral)}
+tr:last-child td{border-bottom:none}
+/* listas de regras */
+.regra{background:var(--card);border:1.5px solid var(--borda);border-left:6px solid var(--verde);border-radius:12px;padding:14px 16px;margin-bottom:11px;box-shadow:var(--sombra)}
+.regra h4{font-size:15.5px;color:var(--verde2);margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.regra p{font-size:14px;line-height:1.6;color:var(--texto)}
+.regra .ej{display:block;background:#f0faf4;border-radius:8px;padding:7px 11px;margin-top:7px;font-size:13.5px;color:var(--verde2);font-weight:700;font-style:italic}
+.regra .ej .pt-mini{color:var(--texto2);font-weight:600;font-style:normal}
+.regra.azul{border-left-color:var(--cielo)}
+.regra.azul h4{color:var(--cielo2)}
+.regra.azul .ej{background:#eef7fb;color:var(--cielo2)}
+/* post-it dica */
+.postit{background:var(--amarelo-postit);border-radius:4px;padding:14px 16px;margin:14px 0;box-shadow:2px 4px 10px rgba(0,0,0,.12);position:relative;transform:rotate(-.6deg);font-size:14px;line-height:1.55;color:#5c4a00}
+.postit::before{content:'📌';position:absolute;top:-12px;left:14px;font-size:22px}
+.postit b{color:#a35a00}
+/* alerta pegadinha */
+.pegadinha{background:#fdecec;border:1.5px solid var(--coral);border-radius:12px;padding:14px 16px;margin:14px 0;font-size:14px;line-height:1.55;color:#8a1c1c}
+.pegadinha .tit{font-weight:900;color:var(--coral);display:flex;align-items:center;gap:7px;margin-bottom:5px;font-size:15px}
+.pegadinha b{color:var(--coral)}
+/* falsos amigos */
+.fa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fa{background:var(--card);border:1.5px solid var(--borda);border-radius:12px;padding:11px 13px;box-shadow:var(--sombra);position:relative}
+.fa .es{font-size:15.5px;font-weight:900;color:var(--morado)}
+.fa .arrow{color:var(--coral);font-weight:900;margin:0 5px}
+.fa .pt{font-size:14px;font-weight:800;color:var(--verde2)}
+.fa .nota{font-size:11.5px;color:var(--texto2);font-weight:700;margin-top:3px;display:block}
+.fa .btn-audio{top:9px;right:9px;width:26px;height:26px;font-size:12px}
+/* frase com audio */
+.frase-audio{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--borda);border-radius:12px;padding:10px 13px;margin-bottom:9px;box-shadow:var(--sombra)}
+.frase-audio .txt{flex:1}
+.frase-audio .es{font-size:15px;font-weight:800;color:var(--morado)}
+.frase-audio .pt{font-size:12.5px;color:var(--texto2);font-weight:700;margin-top:2px}
+.frase-audio .pt::before{content:'🇧🇷 ';font-size:10px}
+.frase-audio .btn-audio{position:static;flex-shrink:0}
+/* save panel */
+.save-panel{max-width:780px;margin:16px auto 0;background:var(--crema);border:1px solid var(--borda);border-radius:14px;padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--texto2)}
+.save-panel span.info{flex:1;min-width:140px}
+.btn-sp{background:#fff;border:1.5px solid var(--verde);color:var(--verde2);padding:5px 11px;border-radius:8px;font-size:11.5px;cursor:pointer;font-family:'Nunito';font-weight:800;transition:all .2s}
+.btn-sp:hover{background:var(--verde);color:#fff}
+.btn-sp.danger{border-color:var(--coral);color:var(--coral)}
+.btn-sp.danger:hover{background:var(--coral);color:#fff}
+.check-fim{max-width:780px;margin:0 auto;padding:0 16px 60px}
+.check-fim .cf-box{background:linear-gradient(135deg,#31b06b,#2ba7d6);color:#fff;border-radius:18px;padding:20px;text-align:center;box-shadow:var(--sombra)}
+.check-fim h3{font-family:'Baloo 2',cursive;font-weight:800;font-size:24px;margin-bottom:8px}
+.check-fim p{font-size:14px;opacity:.96;line-height:1.5}
+.audio-hint{font-size:12.5px;color:var(--texto2);background:#fff;border:1px dashed var(--cielo);border-radius:10px;padding:8px 12px;margin-bottom:14px;font-weight:700}
+.footer{text-align:center;font-size:12px;color:var(--texto2);padding:20px}
+</style>
+</head>
+<body>
+<div class="papel"></div>
+<div class="header">
+  <span class="badge-prova">Prova de Espanhol · 03/08/2026</span>
+  <h1>¡Patio Latino! ☀️</h1>
+  <p>Resumo Interativo · Capítulo 5 · La Escuela · 6º ano</p>
+</div>
+<div class="papel b2"></div>
+
+<div class="intro">
+  <div class="intro-box">
+    ¡Hola, jovem aprendiz! 👋 Bem-vindo(a) ao <b>Patio Latino</b>. Aqui você revisa tudo o que cai na prova:
+    as <b>matérias (asignaturas)</b>, os <b>dias da semana</b>, o <b>material escolar</b>, as <b>horas</b>, os
+    <b>advérbios de lugar</b> e a gramática do capítulo: o <b>presente de "dar" e "ir"</b> (+ uma noção de <b>pretérito</b>, por garantia).
+    Toque no botão <b>🔊</b> para <b>ouvir a pronúncia em espanhol</b>.
+  </div>
+</div>
+
+<nav class="nav">
+  <a href="#asignaturas">📚 Asignaturas</a>
+  <a href="#dias">📅 Días</a>
+  <a href="#utiles">✏️ Útiles</a>
+  <a href="#hora">🕒 La hora</a>
+  <a href="#darir">🎯 Dar / Ir</a>
+  <a href="#adverbios">📍 Advérbios</a>
+  <a href="#preterito">⏪ Pretérito</a>
+  <a href="#falsos">⚠️ Falsos amigos</a>
+</nav>
+
+<div class="save-panel">
+  <span class="info" id="saveInfo">💾 Progresso salvo automaticamente.</span>
+  <button class="btn-sp" onclick="exportar()">📥 Exportar</button>
+  <button class="btn-sp" onclick="document.getElementById('importFile').click()">📤 Importar</button>
+  <button class="btn-sp danger" onclick="zerar()">🗑️ Zerar</button>
+  <input type="file" id="importFile" accept=".json" style="display:none" onchange="importar(event)">
+</div>
+
+<div class="content">
+
+  <div class="audio-hint">🔊 Dica: clique nos botões amarelos para ouvir as palavras e frases em espanhol (voz do navegador — funciona melhor no Chrome).</div>
+
+  <!-- ASIGNATURAS -->
+  <section class="sec" id="asignaturas">
+    <div class="sec-titulo"><span class="sec-emoji">📚</span><div><h2>Las asignaturas de la escuela</h2><small>As matérias / disciplinas (p. 74)</small></div></div>
+    <div class="vocab-grid" id="grid-asignaturas"></div>
+    <div class="postit"><b>Macete:</b> quase todas parecem com o português! Cuidado só com <b>Matemáticas</b> (no plural!),
+    <b>Lengua</b> (= língua/idioma) e <b>Educación Física</b> (com acento no "ó").</div>
+  </section>
+
+  <!-- DÍAS -->
+  <section class="sec" id="dias">
+    <div class="sec-titulo"><span class="sec-emoji">📅</span><div><h2>Los días de la semana</h2><small>Os dias da semana (p. 75)</small></div></div>
+    <div class="vocab-grid" id="grid-dias"></div>
+    <div class="pegadinha">
+      <div class="tit">⚠️ Pegadinha dos dias</div>
+      Em espanhol os dias da semana são escritos com <b>letra minúscula</b> (lunes, martes...) e são <b>masculinos</b>:
+      diz-se <b>el lunes</b>, <b>el martes</b>. O <b>fin de semana</b> é <b>sábado</b> e <b>domingo</b>.
+    </div>
+  </section>
+
+  <!-- ÚTILES -->
+  <section class="sec" id="utiles">
+    <div class="sec-titulo"><span class="sec-emoji">✏️</span><div><h2>Los útiles escolares</h2><small>O material escolar (p. 75)</small></div></div>
+    <div class="vocab-grid" id="grid-utiles"></div>
+    <div class="postit"><b>Dica da prova:</b> a professora costuma pedir para ligar o objeto à sua função. Ex.: <b>las tijeras</b>
+    → "sirve para cortar"; <b>el sacapuntas</b> → "sirve para sacarle punta al lápiz"; <b>la goma</b> → "sirve para borrar".</div>
+  </section>
+
+  <!-- LA HORA -->
+  <section class="sec" id="hora">
+    <div class="sec-titulo"><span class="sec-emoji">🕒</span><div><h2>La hora</h2><small>Como perguntar e dizer as horas (p. 77)</small></div></div>
+    <div class="regra azul">
+      <h4>❓ Como perguntar</h4>
+      <p><b>¿Qué hora es?</b> = Que horas são? · <b>¿A qué hora es...?</b> = A que horas é...?</p>
+    </div>
+    <div class="regra">
+      <h4>🗣️ Como responder</h4>
+      <p>Uma hora usa <b>es</b>; duas ou mais usam <b>son</b>. Use <b>y</b> para os minutos e <b>menos</b> para "faltam".</p>
+    </div>
+    <div id="frases-hora"></div>
+    <div class="pegadinha">
+      <div class="tit">⚠️ Es x Son</div>
+      Só <b>Es la una</b> (1h), <b>Es mediodía</b> (meio-dia) e <b>Es medianoche</b> (meia-noite) usam <b>Es</b>.
+      Todas as outras usam <b>Son</b>: <b>Son las dos</b>, <b>Son las diez</b>.
+    </div>
+  </section>
+
+  <!-- DAR / IR -->
+  <section class="sec" id="darir">
+    <div class="sec-titulo"><span class="sec-emoji">🎯</span><div><h2>Presente de Indicativo: DAR e IR</h2><small>Verbos irregulares — o assunto da p. 78 (o principal da prova!)</small></div></div>
+    <div class="regra">
+      <h4>🧠 O que é?</h4>
+      <p>São dois verbos <b>irregulares</b> no <b>presente</b> (o que acontece <b>agora/sempre</b>). Decore as formas — elas caem na prova!</p>
+      <span class="ej">La profesora <b>da</b> ocho clases de Historia. <span class="pt-mini">→ A professora dá oito aulas de História.</span></span>
+      <span class="ej">Mis amigos <b>van</b> a la clase de Arte. <span class="pt-mini">→ Meus amigos vão à aula de Arte.</span></span>
+    </div>
+    <div class="tabela-wrap">
+      <div class="tabela-head"><h3>Verbo DAR (dar)</h3><span class="verbo-inf">só o "yo doy" é diferente</span></div>
+      <table id="tab-dar"></table>
+    </div>
+    <div class="tabela-wrap">
+      <div class="tabela-head"><h3>Verbo IR (ir)</h3><span class="verbo-inf">totalmente irregular — decore!</span></div>
+      <table id="tab-ir"></table>
+    </div>
+    <div class="pegadinha">
+      <div class="tit">⚠️ Cuidado: DA x VA</div>
+      <b>da</b> (do verbo <b>dar</b>) e <b>va</b> (do verbo <b>ir</b>) são parecidos! <b>Él da</b> = ele dá · <b>Él va</b> = ele vai.
+      Repare também: <b>yo doy</b> (dar) e <b>yo voy</b> (ir).
+    </div>
+  </section>
+
+  <!-- ADVERBIOS -->
+  <section class="sec" id="adverbios">
+    <div class="sec-titulo"><span class="sec-emoji">📍</span><div><h2>Adverbios y expresiones de lugar</h2><small>Onde as coisas estão (p. 79–80)</small></div></div>
+    <div class="regra azul">
+      <h4>🧭 Para que servem?</h4>
+      <p>Servem para dizer <b>onde algo está</b>. Ex.: <i>El cuaderno está <b>dentro del</b> estuche.</i> Toque no 🔊 para ouvir cada um.</p>
+    </div>
+    <div class="vocab-grid" id="grid-adverbios"></div>
+    <div class="postit"><b>Macete:</b> muitos vêm acompanhados de <b>de</b> → encima <b>de</b>, debajo <b>de</b>, al lado <b>de</b>, cerca <b>de</b>.
+    Antes de "el", vira <b>del</b>: encima <b>del</b> libro.</div>
+  </section>
+
+  <!-- PRETÉRITO (bônus) -->
+  <section class="sec" id="preterito">
+    <div class="sec-titulo"><span class="sec-emoji">⏪</span><div><h2>Pretérito Indefinido (noção básica)</h2><small>Bônus "por garantia" — ações que já terminaram no passado</small></div></div>
+    <div class="regra">
+      <h4>🧠 O que é?</h4>
+      <p>Fala de <b>ações terminadas no passado</b> (ontem, semana passada). Em português é o <b>pretérito perfeito</b>: "eu estudei", "ela foi".</p>
+      <span class="ej"><b>Ayer</b> estudié Matemáticas. <span class="pt-mini">→ Ontem estudei Matemática.</span></span>
+    </div>
+    <div class="tabela-wrap">
+      <div class="tabela-head"><h3>Verbos regulares — terminações</h3></div>
+      <table id="tab-preterito"></table>
+    </div>
+    <div class="regra azul">
+      <h4>⭐ Dois importantes: IR/SER e DAR</h4>
+      <p><b>ir</b> e <b>ser</b> têm a MESMA forma no passado: <b>fui, fuiste, fue, fuimos, fuisteis, fueron</b>.<br>
+      <b>dar</b> no passado: <b>di, diste, dio, dimos, disteis, dieron</b>.</p>
+    </div>
+    <div class="postit"><b>Palavras que avisam que é passado:</b> <b>ayer</b> (ontem), <b>anteayer</b>, <b>anoche</b> (ontem à noite),
+    <b>la semana pasada</b>, <b>el año pasado</b>.</div>
+  </section>
+
+  <!-- FALSOS AMIGOS + H -->
+  <section class="sec" id="falsos">
+    <div class="sec-titulo"><span class="sec-emoji">⚠️</span><div><h2>Falsos amigos & a letra "h"</h2><small>Pegadinhas que parecem português mas enganam!</small></div></div>
+    <div class="pegadinha">
+      <div class="tit">🎯 Falsos amigos do material escolar</div>
+      Palavras parecidas com o português, mas com significado <b>diferente</b>. Toque no 🔊 para ouvir.
+    </div>
+    <div class="fa-grid" id="grid-falsos"></div>
+    <div class="regra" style="margin-top:14px;border-left-color:var(--sol)">
+      <h4>🔤 A letra "h" em espanhol</h4>
+      <p>A <b>"h" é muda</b> (não tem som), igual ao português. Aparece em palavras que começam com <b>hue-</b>
+      (<i>huevo, hueso, huella</i>) e em verbos como <b>haber</b> e <b>hacer</b>.</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="check-fim">
+  <div class="cf-box">
+    <h3>¡Buen trabajo! 🎉</h3>
+    <p>Você revisou todo o Capítulo 5. Agora faça a <b>Leitura Guiada</b>, o <b>Quiz</b> e o <b>Simulado</b> para treinar. ¡Mucha suerte, jovem aprendiz!</p>
+  </div>
+</div>
+
+<div class="footer">Patio Latino · Resumo de Espanhol · Cap. 5 La Escuela · Kit de estudos 6º ano</div>
+
+<script>
+/* ============ ÁUDIO (Web Speech API) ============ */
+function speak(txt){
+  if(!('speechSynthesis' in window)){alert('Seu navegador não tem áudio de voz. Tente o Chrome.');return;}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang='es-ES';u.rate=0.82;
+  const vs=window.speechSynthesis.getVoices();
+  const es=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('es'));
+  if(es)u.voice=es;
+  window.speechSynthesis.speak(u);
+}
+if('speechSynthesis' in window){window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();}
+
+/* ============ DADOS ============ */
+const asignaturas=[
+ ["Lengua Portuguesa","Língua Portuguesa","📖"],["Lengua Inglesa","Inglês","🇬🇧"],
+ ["Lengua Española","Espanhol","🇪🇸"],["Arte","Arte","🎨"],
+ ["Matemáticas","Matemática","➗"],["Historia","História","🏛️"],
+ ["Geografía","Geografia","🌎"],["Ciencias","Ciências","🔬"],
+ ["Educación Física","Educação Física","⚽"]
+];
+const dias=[
+ ["lunes","segunda-feira","1️⃣"],["martes","terça-feira","2️⃣"],["miércoles","quarta-feira","3️⃣"],
+ ["jueves","quinta-feira","4️⃣"],["viernes","sexta-feira","5️⃣"],["sábado","sábado","🎉"],
+ ["domingo","domingo","☀️"],["el fin de semana","o fim de semana","🛌"]
+];
+const utiles=[
+ ["el bolígrafo","a caneta","🖊️"],["el lápiz","o lápis","✏️"],["la goma","a borracha","🧽"],
+ ["el sacapuntas","o apontador","🔺"],["la regla","a régua","📏"],["las tijeras","a tesoura","✂️"],
+ ["el pegamento","a cola","🧴"],["el cuaderno","o caderno","📓"],["la carpeta","a pasta / fichário","📁"],
+ ["el estuche","o estojo","🧰"],["el libro","o livro","📚"],["la mochila","a mochila","🎒"]
+];
+const adverbios=[
+ ["encima de","em cima de","⬆️"],["debajo de","embaixo de","⬇️"],["delante de","na frente de","👉"],
+ ["detrás de","atrás de","👈"],["dentro de","dentro de","📦"],["fuera de","fora de","🚪"],
+ ["al lado de","ao lado de","↔️"],["cerca de","perto de","🤏"],["lejos de","longe de","🛣️"],
+ ["entre","entre","🔀"],["aquí","aqui","📍"],["allí","ali / lá","🗺️"]
+];
+/* frases da hora */
+const frasesHora=[
+ ["Es la una y media.","É uma e meia (1h30)."],
+ ["Son las tres y cuarto.","São três e quinze (3h15)."],
+ ["Son las cinco menos cuarto.","Faltam quinze para as cinco (4h45)."],
+ ["Es mediodía.","É meio-dia."],
+ ["¿A qué hora es el recreo? A las diez menos cuarto.","A que horas é o recreio? Às quinze para as dez (9h45)."]
+];
+/* falsos amigos: [espanhol, português correto, nota] */
+const falsos=[
+ ["la goma","a borracha","¡Ojo! 'borracha' em espanhol = bêbada!"],
+ ["la carpeta","a pasta / o fichário","Não é 'carpete' (= la alfombra)."],
+ ["la clase","a aula / a turma",""],
+ ["el aula","a sala de aula",""],
+ ["la regla","a régua","Também significa 'regra'."],
+ ["el recreo","o recreio / intervalo",""]
+];
+/* conjugações */
+const pron=["Yo","Tú","Él/Ella/Usted","Nosotros(as)","Vosotros(as)","Ellos/Ellas/Ustedes"];
+const dar=["doy","das","da","damos","dais","dan"];
+const ir=["voy","vas","va","vamos","vais","van"];
+
+/* ============ RENDER ============ */
+function cardVocab(es,pt,emo){
+  return `<div class="vc"><button class="btn-audio" onclick="speak('${es.replace(/'/g,"\\'")}')" title="Ouvir">🔊</button>
+  <span class="emo">${emo}</span><div class="es">${es}</div><div class="pt">${pt}</div></div>`;
+}
+function fillGrid(id,arr){document.getElementById(id).innerHTML=arr.map(a=>cardVocab(a[0],a[1],a[2])).join("");}
+fillGrid("grid-asignaturas",asignaturas);
+fillGrid("grid-dias",dias);
+fillGrid("grid-utiles",utiles);
+fillGrid("grid-adverbios",adverbios);
+
+document.getElementById("grid-falsos").innerHTML=falsos.map(f=>
+ `<div class="fa"><button class="btn-audio" onclick="speak('${f[0].replace(/'/g,"\\'")}')" title="Ouvir">🔊</button>
+  <span class="es">${f[0]}</span><span class="arrow">→</span><span class="pt">${f[1]}</span>${f[2]?`<span class="nota">${f[2]}</span>`:''}</div>`
+).join("");
+
+document.getElementById("frases-hora").innerHTML=frasesHora.map(f=>
+ `<div class="frase-audio"><div class="txt"><div class="es">${f[0]}</div><div class="pt">${f[1]}</div></div>
+  <button class="btn-audio" onclick="speak('${f[0].replace(/'/g,"\\'")}')" title="Ouvir">🔊</button></div>`
+).join("");
+
+function tabelaConj(id,formas){
+  let h=`<tr><th>Pessoa</th><th>Forma 🔊</th></tr>`;
+  formas.forEach((f,i)=>{h+=`<tr><td>${pron[i]}</td><td><b>${f}</b> <button class="btn-audio" style="position:static;width:24px;height:24px;font-size:11px;vertical-align:middle" onclick="speak('${f}')">🔊</button></td></tr>`;});
+  document.getElementById(id).innerHTML=h;
+}
+tabelaConj("tab-dar",dar);
+tabelaConj("tab-ir",ir);
+
+(function(){
+  const rows=[["-AR (estudiar)","estudié","estudiaste","estudió","estudiamos","estudiasteis","estudiaron"],
+  ["-ER (comer)","comí","comiste","comió","comimos","comisteis","comieron"],
+  ["-IR (vivir)","viví","viviste","vivió","vivimos","vivisteis","vivieron"]];
+  let h=`<tr><th>Verbo</th><th>Yo</th><th>Tú</th><th>Él</th><th>Nos.</th><th>Vos.</th><th>Ellos</th></tr>`;
+  rows.forEach(r=>{h+=`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td><b>${r[3]}</b></td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td></tr>`;});
+  document.getElementById("tab-preterito").innerHTML=h;
+})();
+
+/* ============ SALVAMENTO (localStorage) ============ */
+const SK="espanhol_6ano_cap5_resumo_v1";
+function estado(){return {scroll:window.scrollY,ts:Date.now()};}
+function salvar(){try{localStorage.setItem(SK,JSON.stringify(estado()));marcarHora();}catch(e){}}
+function marcarHora(){const d=new Date();document.getElementById("saveInfo").textContent="💾 Salvo automaticamente às "+d.toLocaleTimeString('pt-BR').slice(0,5)+" de "+d.toLocaleDateString('pt-BR');}
+function carregar(){try{const s=JSON.parse(localStorage.getItem(SK)||"null");if(s){if(s.scroll)setTimeout(()=>window.scrollTo(0,s.scroll),300);if(s.ts){const d=new Date(s.ts);document.getElementById("saveInfo").textContent="💾 Último acesso: "+d.toLocaleString('pt-BR').slice(0,17);}}}catch(e){}}
+let st;window.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(salvar,500);});
+function exportar(){const blob=new Blob([JSON.stringify(estado(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="resumo_espanhol_6ano_progresso.json";a.click();}
+function importar(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const s=JSON.parse(e.target.result);if(s.scroll)window.scrollTo(0,s.scroll);marcarHora();alert("Progresso importado!");}catch(x){alert("Arquivo inválido.");}};r.readAsText(f);}
+function zerar(){if(confirm("Zerar o progresso deste resumo? (para outra criança usar)")){localStorage.removeItem(SK);window.scrollTo(0,0);document.getElementById("saveInfo").textContent="💾 Progresso zerado.";}}
+carregar();
+</script>
+</body>
+</html>
